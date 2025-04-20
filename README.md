@@ -1,1 +1,5 @@
 # PlaningTelegramBot
+
+## Requires.
+
+
