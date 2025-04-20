@@ -17,5 +17,5 @@ uv venv
 
 ### add libs to virtual env
 ```
-uv add aiogram==24.1.0
+uv add aiogram==3.20.0
 ```
