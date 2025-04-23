@@ -1,7 +1,8 @@
 # PlaningTelegramBot
 
-## Requires.
+## local DEV
 
+### Enviroment
 install `uv` for virtual enviroments: https://docs.astral.sh/uv/getting-started/installation/#installation-methods
 
 MacOS or Linux
@@ -9,25 +10,49 @@ MacOS or Linux
 curl -LsSf https://astral.sh/uv/install.sh | sh
 ```
 
-
-### create virtual enviroment.
+create virtual enviroment.
 ```sh
 uv venv 
 ```
-
-### add libs to virtual env
+add libs to virtual env
 ```sh
 uv add aiogram==3.20.0
 ```
 
-#### install to DEV group
+install to DEV group
 ```sh
 uv add --group=dev ruff==0.11.6
 ```
 
-
-### run in uv 
-
+run in uv
 ```sh
 uv run ruff check
+```
+
+### Docker 
+For docker using you must install [docker](https://docs.docker.com/engine/install/) & [docker compose](https://docs.docker.com/compose/install/)
+
+build image
+```shell
+docker compose build 
+```
+> Note
+for use environment in docker compose add file `.env`
+```shell
+touch .env
+```
+in file you can add variables
+```shell
+TOKEN=<token>
+```
+
+
+start app 
+```shell
+docker compose up 
+```
+
+start app in detach
+```shell
+docker compose up -d 
 ```

@@ -1,0 +1,14 @@
+FROM python:3.12.4-slim-bullseye
+
+WORKDIR /code
+
+RUN apt-get update && apt-get install -y curl && rm -rf /var/lib/apt/lists/*
+
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
+
+COPY pyproject.toml uv.lock* /code/
+COPY /app /code/app
+
+RUN uv sync
+
+ENTRYPOINT ["uv", "run", "python", "-m", "app.main"]
