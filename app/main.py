@@ -1,10 +1,13 @@
 import asyncio
+import logging
 
 from aiogram import Bot, Dispatcher
 
-
 from app.config import TOKEN
-from app.handlers import  common_router
+from app.handlers import common_router
+
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger()
 
 
 async def init():
