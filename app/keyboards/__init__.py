@@ -1,1 +1,1 @@
-from app.keyboards import inline_buttons
+from app.keyboards import keyboards
