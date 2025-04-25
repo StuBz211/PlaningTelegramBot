@@ -9,6 +9,10 @@ COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
 COPY pyproject.toml uv.lock* /code/
 COPY /app /code/app
 
+# to apply migration in docker
+COPY /alembic /code/alembic
+COPY alembic.ini /code/alembic.ini
+
 RUN uv sync
 
 ENTRYPOINT ["uv", "run", "python", "-m", "app.main"]
