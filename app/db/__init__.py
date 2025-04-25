@@ -1,6 +1,5 @@
-
 from .base import Base
-from .models import User
+from .models import User, Tasks
 
 
-__all__ = ["Base", "User"]
+__all__ = ["Base", "User", "Tasks"]
