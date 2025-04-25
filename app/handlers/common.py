@@ -1,13 +1,19 @@
 from aiogram import types, Router
 from aiogram.filters import CommandStart, Command
 
+from sqlalchemy.ext.asyncio import AsyncSession
 
+
+from app.db import User
 
 router = Router()
 
 
 @router.message(CommandStart())
-async def start(message: types.Message):
+async def start(message: types.Message, session: AsyncSession):
+    # TODO release get_or_create to avoid duplicates or errors.
+    # session.add(User(user_id=message.from_user.id))
+    # await session.commit()
     await message.answer("Debug message")
 
 
