@@ -1,1 +1,3 @@
-from .common import router as common_router
+from app.handlers import common
+from app.handlers import note
+from app.handlers import task

@@ -13,8 +13,13 @@ title_notes = {
 
 text_notes = {
         "note_1": "text note_1",
-        "note_2": "text note 2",
-        "note_3": "text note 3",
-        "note_4": "text note 4",
-        "note_5": "text note 5"
+        "note_2": "text note_2",
+        "note_3": "text note_3",
+        "note_4": "text note_4",
+        "note_5": "text note_5"
+}
+
+edit_notes = {
+        "Редактировать": "edit_note",
+        "Удалить": "del_note"
 }

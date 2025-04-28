@@ -2,7 +2,7 @@ from aiogram.utils.keyboard import InlineKeyboardBuilder, InlineKeyboardMarkup
 from aiogram.utils.keyboard import ReplyKeyboardBuilder, ReplyKeyboardMarkup
 
 
-def render_inline_keyboard(names_buttons: [list, dict], row: int, reply_mode=False) -> InlineKeyboardMarkup:
+def render_inline_keyboard(names_buttons: [list, dict], row=1, reply_mode=False) -> InlineKeyboardMarkup:
     """Составление клавиатуры из списка кнопок,
     names_buttons - Список наименований кнопок, row - количество кнопок в ряд,
     reply_mode - режим клавиатуры (по умолчанию это инлайн режим)"""
