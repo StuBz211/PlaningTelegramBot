@@ -1,10 +1,13 @@
 import asyncio
+import logging
 
 from aiogram import Bot, Dispatcher
 
-
 from app.config import TOKEN
-from app.handlers import  common_router
+from app.handlers import common, note, task
+
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger()
 
 
 async def init():
@@ -16,7 +19,8 @@ async def main():
 
     dp = Dispatcher()
     dp.include_routers(
-        common_router,
+        note.router,
+        common.router
     )
     await dp.start_polling(bot)
 
