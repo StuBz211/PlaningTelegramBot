@@ -22,7 +22,7 @@ async def start(message: types.Message, state: FSMContext, session: AsyncSession
 
 @router.message(Command('help'))
 async def help_message(message: types.Message):
-    await message.answer(f"Help message with all commands", )
+    await message.answer("Help message with all commands", )
 
 
 @router.message()

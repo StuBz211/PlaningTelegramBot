@@ -40,7 +40,7 @@ async def selected_note_in_list(callback: types.CallbackQuery):
         try:
             await callback.bot.edit_message_text(chat_id=callback.message.chat.id, message_id=message_id, text=text,
                                                  reply_markup=keyboards.render_inline_keyboard(buttons.edit_notes))
-        except aiogram.exceptions.TelegramBadRequest as ex:
+        except aiogram.exceptions.TelegramBadRequest:
             sent = await callback.message.answer(text,
                                                  reply_markup=keyboards.render_inline_keyboard(buttons.edit_notes))
             user_messages[user_id] = sent.message_id
