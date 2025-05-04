@@ -3,7 +3,6 @@ import datetime
 from sqlalchemy import Column, BigInteger, Integer, String, Boolean, ForeignKey, DateTime, Text
 from sqlalchemy.orm import relationship
 
-
 from app.db.base import Base
 
 
@@ -17,8 +16,13 @@ class User(Base):
         return f'<User: {self.user_id}>'
 
 
-# class Note(Base):
-#     __tablename__ = "notes"
+class Note(Base):
+    __tablename__ = "notes"
+
+    pk = Column(Integer, primary_key=True, unique=True, autoincrement=True)
+    title = Column(String(255), nullable=False)
+    description = Column(Text, nullable=True)
+    user_id = Column(Integer)
 
 
 class Task(Base):
@@ -35,4 +39,3 @@ class Task(Base):
 
     due_date = Column(DateTime, nullable=True, default=None)
     created_at = Column(DateTime, nullable=False, default=lambda: datetime.datetime.now(datetime.UTC))
-
