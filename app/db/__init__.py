@@ -1,6 +1,6 @@
-
 from .base import Base
-from .models import User
+from .models import User, Task
+from .crud import users_crud, tasks_crud
 
 
-__all__ = ["Base", "User"]
+__all__ = ["Base", "User", "Task", 'users_crud', 'tasks_crud']
