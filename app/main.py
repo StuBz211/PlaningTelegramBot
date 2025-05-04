@@ -2,6 +2,7 @@ import asyncio
 import logging
 
 from aiogram import Bot, Dispatcher
+from aiogram.fsm.storage.memory import MemoryStorage
 
 from app.config import TOKEN
 from app.handlers import common, note, task
@@ -16,8 +17,9 @@ async def init():
 
 async def main():
     bot = Bot(token=TOKEN)
+    storage = MemoryStorage()
 
-    dp = Dispatcher()
+    dp = Dispatcher(storage=storage)
     dp.include_routers(
         note.router,
         common.router
