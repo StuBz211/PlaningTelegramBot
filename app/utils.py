@@ -1,4 +1,4 @@
-from aiogram import Bot, types
+from aiogram import Bot
 import aiogram.exceptions
 
 

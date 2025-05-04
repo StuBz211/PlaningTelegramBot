@@ -5,22 +5,20 @@ from aiogram.fsm.context import FSMContext
 
 from app.keyboards import keyboards, buttons
 from app.FSM_states import states_groop
-from app.utils import utils
+from app import utils
 
 router = Router()
 
 
 @router.message(StateFilter(None), lambda message: message.text in buttons.start_menu)
 async def show_notes(message: types.Message, state: FSMContext, bot: Bot):
-    await message.answer("Выбран режим заметки",
-                         reply_markup=keyboards.render_inline_keyboard(["Меню"], 1, reply_mode=True))
-    sent = await message.answer("Заметки:", reply_markup=keyboards.render_inline_keyboard(buttons.title_notes, 1))
+    await message.answer(f"Выбран режим {message.text.lower()}",
+                         reply_markup=keyboards.render_inline_keyboard(["Меню"], reply_mode=True))
+    sent = await message.answer(f"{message.text}:", reply_markup=keyboards.render_inline_keyboard(buttons.title_notes))
     await state.set_state(states_groop.UserStates.NOTE_SELECTED)
     await state.update_data(inline_message_id=sent.message_id)
     await utils.message_cleaner(bot, message.from_user.id, message.message_id)
-
-
-# user_messages = {}
+    # TODO Разделить реакцию хендлера на заметки и задачи
 
 
 @router.callback_query(StateFilter(states_groop.UserStates.NOTE_SELECTED), F.data.in_(buttons.text_notes))
@@ -47,8 +45,6 @@ async def selected_note_in_list(callback: types.CallbackQuery, state: FSMContext
             await state.update_data(user_id=sent.message_id)
     await callback.answer()
 
-    print(data)
-
 
 @router.callback_query(StateFilter(states_groop.UserStates.NOTE_SELECTED), F.data.in_(buttons.edit_notes.values()))
 async def edit_note(callback: types.CallbackQuery, state: FSMContext, bot: Bot):
@@ -66,9 +62,6 @@ async def edit_note(callback: types.CallbackQuery, state: FSMContext, bot: Bot):
         )
 
     await callback.answer(f"{callback.data}: {data.get("title_note")}", show_alert=False)
-
-    print(buttons.title_notes)
-    print(buttons.text_notes)
 
 
 @router.message(F.text == "Меню")

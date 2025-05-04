@@ -2,7 +2,7 @@ from aiogram import types, Router, Bot
 from aiogram.filters import CommandStart, Command
 from aiogram.fsm.context import FSMContext
 
-from app.utils import utils
+from app import utils
 from app.keyboards import keyboards, buttons
 
 router = Router()
