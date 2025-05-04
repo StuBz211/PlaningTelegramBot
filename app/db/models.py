@@ -11,6 +11,9 @@ class User(Base):
 
     user_id = Column(BigInteger, primary_key=True, unique=True, autoincrement=False)
     tasks = relationship('Task', back_populates='user')
+    username = Column(String(255), unique=True, )
+    first_name = Column(String(255))
+    last_name = Column(String(255))
 
     def __repr__(self):
         return f'<User: {self.user_id}>'
