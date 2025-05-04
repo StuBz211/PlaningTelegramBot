@@ -1,0 +1,82 @@
+from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy import select
+
+from app.db.models import User, Task
+
+
+class CrudBase:
+    pk_field = 'pk'
+
+    def __init__(self, model):
+        self._model = model
+
+
+    async def get_all(self, session: AsyncSession, limit=None, offset=None):
+        expression = select(self._model).limit(limit).offset(offset)
+        result = await session.execute(expression)
+        return result.scalars().all()
+
+    def _prepare_filter(self, **kw):
+        filters = []
+        for attribute, value in kw.items():
+            if not hasattr(self._model, attribute):
+                raise AttributeError(f"Model {self._model} has not attribute {attribute}.")
+            filters.append(getattr(self._model, attribute) == value)
+        return filters
+
+    async def _get_by_id(self, session: AsyncSession, pk: int, safe=False):
+        obj = self.get(session, **{self.pk_field: pk})
+        if not obj:
+            if safe:
+                return None
+            # TODO make classes of exceptions for cases of CRUD.
+            raise ValueError(f'{self._model} obj not found')
+        return obj
+
+    async def get(self, session: AsyncSession, **kwargs):
+        filters = self._prepare_filter(**kwargs)
+        expression = select(self._model).where(*filters)
+        result = await session.execute(expression)
+        return result.scalars().first()
+
+    async def create(self, session: AsyncSession, **kwargs):
+        self._prepare_filter(**kwargs)
+        obj = self._model(kwargs)
+        session.add(obj)
+        await session.commit()
+        return obj
+
+    async def update(self, session: AsyncSession, pk, **kwargs):
+        obj = await self._get_by_id(session, pk)
+        for k, v in kwargs.items():
+            setattr(obj, k, v)
+        await session.commit()
+        return obj
+
+    async def delete(self, session: AsyncSession, pk: int):
+        obj = await self._get_by_id(session, pk)
+        await session.delete(obj)
+        await session.commit()
+
+    async def get_or_create(self, session: AsyncSession, defaults: dict=None, **kwargs):
+        obj = await self.get(session, **kwargs)
+        if not obj:
+            params = dict(kwargs)
+            if defaults:
+                params.update(defaults)
+            obj = await self.create(session, **params)
+            return obj, True
+        return obj, False
+
+
+class UserCrud(CrudBase):
+    pk_field = 'user_id'
+
+
+class TaskCrud(CrudBase):
+    pass
+
+
+
+users_crud = UserCrud(User)
+tasks_crud = UserCrud(Task)
