@@ -1,11 +1,11 @@
-from aiogram import types, Router
+from aiogram import types, Router, Bot
 from aiogram.filters import CommandStart, Command
 from aiogram.fsm.context import FSMContext
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.db import users_crud
-
+from app import utils
 from app.keyboards import keyboards, buttons
 
 router = Router()
@@ -23,6 +23,11 @@ async def start(message: types.Message, state: FSMContext, session: AsyncSession
 @router.message(Command('help'))
 async def help_message(message: types.Message):
     await message.answer("Help message with all commands", )
+
+
+@router.message(Command("clear"))
+async def clear_chat(message: types.Message, bot: Bot):
+    await utils.message_cleaner(bot, message.from_user.id, message.message_id, hard=True)
 
 
 @router.message()
