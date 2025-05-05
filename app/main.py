@@ -2,6 +2,7 @@ import asyncio
 import logging
 
 from aiogram import Bot, Dispatcher
+from aiogram.fsm.storage.memory import MemoryStorage
 
 from sqlalchemy.ext.asyncio import create_async_engine, async_sessionmaker
 
@@ -25,8 +26,9 @@ def get_db_session():
 
 async def main():
     bot = Bot(token=TOKEN)
+    storage = MemoryStorage()
 
-    dp = Dispatcher()
+    dp = Dispatcher(storage=storage)
     dp.include_routers(
         note.router,
         common.router
