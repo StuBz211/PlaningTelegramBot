@@ -10,7 +10,7 @@ from app import utils
 router = Router()
 
 
-@router.message(StateFilter(None), lambda message: message.text in buttons.start_menu)
+@router.message(StateFilter(None), lambda message: message.text == buttons.start_menu[0]) # FixME start_menu[0] is Notes
 async def show_notes(message: types.Message, state: FSMContext, bot: Bot):
     await message.answer(f"Выбран режим {message.text.lower()}",
                          reply_markup=keyboards.render_inline_keyboard(["Меню"], reply_mode=True))
