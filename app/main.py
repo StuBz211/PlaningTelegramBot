@@ -8,7 +8,7 @@ from sqlalchemy.ext.asyncio import create_async_engine, async_sessionmaker
 
 from app.config import TOKEN, DB_URL
 from app.middleware.database import DatabaseSessionMiddleware
-from app.handlers import common, note
+from app.handlers import common, note, task
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger()
@@ -31,7 +31,8 @@ async def main():
     dp = Dispatcher(storage=storage)
     dp.include_routers(
         note.router,
-        common.router
+        task.router,
+        common.router,
     )
 
     dp.update.middleware(
