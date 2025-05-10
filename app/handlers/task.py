@@ -5,7 +5,7 @@ from aiogram.filters.callback_data import CallbackData
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.db import tasks_crud
-from app.keyboards import render_inline_keyboard
+from app.keyboards import render_inline_keyboard, BUTTON_TASK
 
 
 router = Router()
@@ -22,7 +22,7 @@ class TaskCallback(CallbackData, prefix="task"):
     task_title: str
 
 
-@router.message(F.text == "Задачи")
+@router.message(F.text == BUTTON_TASK)
 async def list_tasks(message: types.Message, session: AsyncSession):
     tasks = await tasks_crud.filter_by(session, user_id=message.from_user.id)
     # TODO Add prerender layer.

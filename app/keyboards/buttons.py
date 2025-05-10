@@ -1,6 +1,9 @@
+BUTTON_NOTE = 'Заметки'
+BUTTON_TASK = 'Задачи'
+
 start_menu = [
-    "Заметки",
-    "Задачи"
+    BUTTON_NOTE,
+    BUTTON_TASK
 ]
 
 title_notes = {
