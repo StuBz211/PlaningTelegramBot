@@ -60,9 +60,12 @@ class CrudBase:
         return obj
 
     async def delete(self, session: AsyncSession, pk: int):
-        obj = await self._get_by_id(session, pk)
+        obj = await self._get_by_id(session, pk, safe=True)
+        if not obj:
+            return
         await session.delete(obj)
         await session.commit()
+        return obj
 
     async def get_or_create(self, session: AsyncSession, defaults: dict=None, **kwargs):
         obj = await self.get(session, **kwargs)
