@@ -7,7 +7,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.db import users_crud, tasks_crud
 from app import utils
 from app.keyboards import keyboards, buttons
-from app.utils import handle_message
+from app.utils import extract_date
 
 router = Router()
 
@@ -22,21 +22,22 @@ async def start(message: types.Message, state: FSMContext, session: AsyncSession
 
 @router.message()
 async def handler(message: types.Message, state: FSMContext, session: AsyncSession):
-    result = handle_message(message.text)
-    if result['is_task']:
-        # TODO add pydantic for data validation and transformation
-        await tasks_crud.create(
+    # separate message by newline
+    title, *descriptions = message.text.split('\n')
+    due_date = extract_date(title)
+    description = '\n'.join(descriptions) or title
+
+    if due_date:
+        task = await tasks_crud.create(
             session,
             user_id=message.from_user.id,
-            title=result['title'],
-            due_date=result['due_date'],
-            description=result.get('description', result['title'])
+            title=title,
+            due_date=due_date,
+            description=description
         )
-        await message.answer("Задача добавлена")
-    elif result['is_note']:
-        await message.answer("Заметки в разработке!")
+        await message.answer(f"Задача добавлена: {task}")
     else:
-        await message.answer("Упс!")
+        await message.answer("Заметки в разработке!", show_alert=True)
 
 
 

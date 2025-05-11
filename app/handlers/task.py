@@ -36,8 +36,8 @@ async def detail_tasks(callback: types.CallbackQuery, callback_data: TaskCallbac
 
     task_key_map = {
         'Выполнить': TaskCallback(action=Action.DONE, task_id=task.pk),
-         'Удалить': TaskCallback(action=Action.REMOVE, task_id=task.pk),
-         "Назад": TaskCallback(action=Action.RETURN, task_id=task.pk),
+        'Удалить': TaskCallback(action=Action.REMOVE, task_id=task.pk),
+        # "Назад": TaskCallback(action=Action.RETURN, task_id=task.pk),
     }
     reply_keyboard = render_inline_keyboard(task_key_map, row=3)
     await callback.message.answer(f"Задача {task.title}:", reply_markup=reply_keyboard)
