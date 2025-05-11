@@ -21,21 +21,21 @@ services:
     networks:
       - bot_network
 
-#  app:
-#    build:
-#      context: .
-#      dockerfile: docker/Dockerfile
-#    environment:
-#      <<: *env
-#    env_file:
-#      - required: false
-#        path: .env
-#    volumes:
-#      - "./app:/code/app"
-#    depends_on:
-#      - postgres
-#    networks:
-#      - bot_network
+  app:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    environment:
+      <<: *env
+    env_file:
+      - required: false
+        path: .env
+    volumes:
+      - "./app:/code/app"
+    depends_on:
+      - postgres
+    networks:
+      - bot_network
 
 volumes:
   postgres-data:
