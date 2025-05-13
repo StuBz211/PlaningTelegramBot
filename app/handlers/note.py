@@ -3,14 +3,14 @@ from aiogram import types, Router, F, Bot
 from aiogram.filters import StateFilter
 from aiogram.fsm.context import FSMContext
 
-from app.keyboards import keyboards, buttons
+from app.keyboards import keyboards, buttons, BUTTON_NOTE
 from app.FSM_states import states_groop
 from app import utils
 
 router = Router()
 
 
-@router.message(StateFilter(None), lambda message: message.text in buttons.start_menu)
+@router.message(F.text == BUTTON_NOTE)
 async def show_notes(message: types.Message, state: FSMContext, bot: Bot):
     await message.answer(f"Выбран режим {message.text.lower()}",
                          reply_markup=keyboards.render_inline_keyboard(["Меню"], reply_mode=True))

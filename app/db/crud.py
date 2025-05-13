@@ -16,6 +16,12 @@ class CrudBase:
         result = await session.execute(expression)
         return result.scalars().all()
 
+    async def filter_by(self, session: AsyncSession, limit=None, offset=None, **kwargs):
+        filters = self._prepare_filter(**kwargs)
+        expression = select(self._model).limit(limit).offset(offset).where(*filters)
+        result = await session.execute(expression)
+        return result.scalars().all()
+
     def _prepare_filter(self, **kw):
         filters = []
         for attribute, value in kw.items():
@@ -25,7 +31,7 @@ class CrudBase:
         return filters
 
     async def _get_by_id(self, session: AsyncSession, pk: int, safe=False):
-        obj = self.get(session, **{self.pk_field: pk})
+        obj = await self.get(session, **{self.pk_field: pk})
         if not obj:
             if safe:
                 return None
@@ -41,7 +47,7 @@ class CrudBase:
 
     async def create(self, session: AsyncSession, **kwargs):
         self._prepare_filter(**kwargs)
-        obj = self._model(kwargs)
+        obj = self._model(**kwargs)
         session.add(obj)
         await session.commit()
         return obj
@@ -54,9 +60,12 @@ class CrudBase:
         return obj
 
     async def delete(self, session: AsyncSession, pk: int):
-        obj = await self._get_by_id(session, pk)
+        obj = await self._get_by_id(session, pk, safe=True)
+        if not obj:
+            return
         await session.delete(obj)
         await session.commit()
+        return obj
 
     async def get_or_create(self, session: AsyncSession, defaults: dict=None, **kwargs):
         obj = await self.get(session, **kwargs)
@@ -79,4 +88,4 @@ class TaskCrud(CrudBase):
 
 
 users_crud = UserCrud(User)
-tasks_crud = UserCrud(Task)
+tasks_crud = TaskCrud(Task)

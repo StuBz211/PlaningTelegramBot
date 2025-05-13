@@ -4,9 +4,10 @@ from aiogram.fsm.context import FSMContext
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.db import users_crud
+from app.db import users_crud, tasks_crud
 from app import utils
 from app.keyboards import keyboards, buttons
+from app.utils import extract_date
 
 router = Router()
 
@@ -14,10 +15,31 @@ router = Router()
 @router.message(CommandStart())
 async def start(message: types.Message, state: FSMContext, session: AsyncSession):
     user, created = await users_crud.get_or_create(session, user_id=message.from_user.id,)
-
     rpl_markup = keyboards.render_inline_keyboard(buttons.start_menu, 2, reply_mode=True)
     await message.answer("Start debug message", reply_markup=rpl_markup)
     await state.set_state(None)
+
+
+@router.message()
+async def handler(message: types.Message, state: FSMContext, session: AsyncSession):
+    # separate message by newline
+    title, *descriptions = message.text.split('\n')
+    due_date = extract_date(title)
+    description = '\n'.join(descriptions) or title
+
+    if due_date:
+        task = await tasks_crud.create(
+            session,
+            user_id=message.from_user.id,
+            title=title,
+            due_date=due_date,
+            description=description
+        )
+        await message.answer(f"Задача добавлена: {task}")
+    else:
+        await message.answer("Заметки в разработке!", show_alert=True)
+
+
 
 
 @router.message(Command('help'))
@@ -31,5 +53,5 @@ async def clear_chat(message: types.Message, bot: Bot):
 
 
 @router.message()
-async def handle_all_message(message: types.Message):
+async def handle_all_message(message: types.Message, *args, **kwargs):
     await message.reply('Такой команды нет, /help для помощи.')
