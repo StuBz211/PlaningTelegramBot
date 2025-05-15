@@ -20,6 +20,11 @@ services:
       - postgres-data:/var/lib/postgresql/data
     networks:
       - bot_network
+  adminer:
+    image: adminer
+    restart: always
+    ports:
+      - 8080:8080
 
   app:
     build:
