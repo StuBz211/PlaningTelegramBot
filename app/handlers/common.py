@@ -14,7 +14,13 @@ router = Router()
 
 @router.message(CommandStart())
 async def start(message: types.Message, state: FSMContext, session: AsyncSession):
-    user, created = await users_crud.get_or_create(session, user_id=message.from_user.id,)
+    user, created = await users_crud.get_or_create(
+        session,
+        user_id=message.from_user.id,
+        username=message.from_user.username,
+        first_name=message.from_user.first_name,
+        last_name=message.from_user.last_name
+    )
     rpl_markup = keyboards.render_inline_keyboard(buttons.start_menu, 2, reply_mode=True)
     await message.answer("Start debug message", reply_markup=rpl_markup)
     await state.set_state(None)
