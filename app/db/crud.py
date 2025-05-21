@@ -1,7 +1,7 @@
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select
 
-from app.db.models import User, Task
+from app.db.models import User, Task, Note
 
 
 class CrudBase:
@@ -86,6 +86,11 @@ class TaskCrud(CrudBase):
     pass
 
 
+class NoteCrud(CrudBase):
+    pass
+
+
 
 users_crud = UserCrud(User)
 tasks_crud = TaskCrud(Task)
+notes_crud = NoteCrud(Note)

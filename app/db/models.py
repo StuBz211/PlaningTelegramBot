@@ -12,13 +12,21 @@ class User(Base):
 
     user_id = Column(BigInteger, primary_key=True, unique=True, autoincrement=False)
     tasks = relationship('Task', back_populates='user')
+    notes = relationship("Note", back_populates="user")
 
     def __repr__(self):
         return f'<User: {self.user_id}>'
 
 
-# class Note(Base):
-#     __tablename__ = "notes"
+class Note(Base):
+    __tablename__ = "notes"
+
+    pk = Column(Integer, primary_key=True, unique=True, autoincrement=True)
+    title = Column(String(255), nullable=False)
+    description = Column(Text, nullable=True)
+
+    user_id = Column(BigInteger, ForeignKey("users.user_id"))
+    user = relationship("User", back_populates="notes")
 
 
 class Task(Base):
