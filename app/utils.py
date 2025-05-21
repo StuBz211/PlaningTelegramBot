@@ -14,7 +14,7 @@ async def message_cleaner(bot: Bot, chat_id: int, message_id: int, count=100, ha
                 break
 
 
-def string_spliter_gen(txt:str):
+def string_spliter_gen(txt: str):
     split_text_list = txt.split()
     count = len(split_text_list)
     for i in range(count):
