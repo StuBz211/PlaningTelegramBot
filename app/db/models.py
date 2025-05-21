@@ -11,6 +11,10 @@ class User(Base):
     __tablename__ = "users"
 
     user_id = Column(BigInteger, primary_key=True, unique=True, autoincrement=False)
+    username = Column(String(255), unique=True, nullable=False)
+    first_name = Column(String(255), nullable=True)
+    last_name = Column(String(255), nullable=True)
+
     tasks = relationship('Task', back_populates='user')
     notes = relationship("Note", back_populates="user")
 
