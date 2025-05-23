@@ -2,22 +2,29 @@ import aiogram.exceptions
 from aiogram import types, Router, F, Bot
 from aiogram.filters import StateFilter
 from aiogram.fsm.context import FSMContext
+from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.keyboards import keyboards, buttons, BUTTON_NOTE
 from app.FSM_states import states_groop
+from app.db import notes_crud
 from app import utils
 
 router = Router()
 
 
 @router.message(F.text == BUTTON_NOTE)
-async def show_notes(message: types.Message, state: FSMContext, bot: Bot):
+async def show_notes(message: types.Message, state: FSMContext, bot: Bot, session: AsyncSession,):
     await message.answer(f"Выбран режим {message.text.lower()}",
                          reply_markup=keyboards.render_inline_keyboard(["Меню"], reply_mode=True))
-    sent = await message.answer(f"{message.text}:", reply_markup=keyboards.render_inline_keyboard(buttons.title_notes))
+    notes = await notes_crud.filter_by(session, user_id=message.from_user.id)
+    notes = {note.title: f"note_{note.pk}" for note in notes}
+    sent = await message.answer(f"{message.text}:", reply_markup=keyboards.render_inline_keyboard(notes))
     await state.set_state(states_groop.UserStates.NOTE_SELECTED)
     await state.update_data(inline_message_id=sent.message_id)
     await utils.message_cleaner(bot, message.from_user.id, message.message_id)
+    callback_notes = await notes_crud.filter_by(session, user_id=message.from_user.id)
+    callback_notes = {f"note_{note.pk}": note.description for note in callback_notes}
+    buttons.text_notes = callback_notes
     # TODO Разделить реакцию хендлера на заметки и задачи
 
 

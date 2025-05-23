@@ -90,7 +90,6 @@ class NoteCrud(CrudBase):
     pass
 
 
-
 users_crud = UserCrud(User)
 tasks_crud = TaskCrud(Task)
 notes_crud = NoteCrud(Note)
