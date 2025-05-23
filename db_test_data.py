@@ -19,16 +19,16 @@ def create_db_session() -> sessionmaker:
 
 
 def add_test_notes(amount: int = 5) -> None:
-    data = [
-        Note(
-            title=f"test_note_title{i}",
-            description=f"test_note_description{i}",
-            user_id=USER_ID
-        ) for i in range(1, amount + 1)
-    ]
-
     Session = create_db_session()
     with Session() as session:
+        user_id = session.query(User.user_id).one()
+        data = [
+            Note(
+                title=f"test_note_title{i}",
+                description=f"test_note_description{i}",
+                user_id=user_id[0]
+            ) for i in range(1, amount + 1)
+        ]
         session.add_all(data)
         session.commit()
 
@@ -36,7 +36,6 @@ def add_test_notes(amount: int = 5) -> None:
 def add_test_tasks(amount: int = 5) -> None:
     Session = create_db_session()
     with Session() as session:
-        time_zone = datetime.timedelta(hours=5)
         user_id = session.query(User.user_id).one()
 
         due_data_list = [
@@ -50,7 +49,7 @@ def add_test_tasks(amount: int = 5) -> None:
                 description=f"test_task_description_{i}",
                 is_done=False,
                 user_id=user_id[0],
-                due_date=datetime.datetime.now(datetime.UTC) + time_zone + choice(due_data_list)
+                due_date=datetime.datetime.now(datetime.UTC) + choice(due_data_list)
             ) for i in range(1, amount + 1)
         ]
         session.add_all(data)
