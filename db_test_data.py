@@ -10,7 +10,6 @@ from sqlalchemy import create_engine, exc
 from app.db.models import User, Task, Note
 
 DB_URL = os.environ.get("DB_URL")
-USER_ID = os.environ.get("USER_ID")
 
 
 def create_db_session() -> sessionmaker:
