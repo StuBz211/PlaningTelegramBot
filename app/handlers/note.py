@@ -60,7 +60,7 @@ async def edit_note(message: types.Message, state: FSMContext, session: AsyncSes
     edited_text = message.text
     note_state_data = await state.get_data()
     edited_note = await notes_crud.update(session, pk=note_state_data["note_pk"], description=edited_text)
-    # REPORT_BUG: При изменении описания, заметка перемещается в низ списка без изменений первичного ключа
+    # FIXME: При изменении описания, заметка перемещается в низ списка без изменений первичного ключа
     await message.answer(f"Заметка: {edited_note.title} изменена!", show_alert=True)
     await state.set_state(MenuState.NOTE_SELECTED)
 
