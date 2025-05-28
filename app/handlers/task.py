@@ -41,7 +41,7 @@ async def detail_tasks(callback: types.CallbackQuery, callback_data: TaskCallbac
         # "Назад": TaskCallback(action=Action.RETURN, task_id=task.pk),
     }
     reply_keyboard = render_inline_keyboard(task_key_map, row=3)
-    await callback.message.answer(f"""Задача {task.title}:\n{task.description}""", reply_markup=reply_keyboard)
+    await callback.message.answer(f"Задача {task.title}:\n{task.description}", reply_markup=reply_keyboard)
 
 
 @router.callback_query(TaskCallback.filter(F.action == Action.DONE))
