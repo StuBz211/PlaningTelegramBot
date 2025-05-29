@@ -39,3 +39,19 @@ edit_notes = {
         "Редактировать": "edit_note",
         "Удалить": "del_note"
 }
+
+timezones_cis_russia = {
+    "Europe (Kaliningrad, Chisinau, Kiev) UTC+2": "2",
+    "Europe (Moscow, Minsk) UTC+3": "3",
+    "Europe (Samara), Asia (Baku, Yerevan) UTC+4": "4",
+    "Asia (Yekaterinburg, Dushanbe) UTC+5": "5",
+    "Asia (Omsk, Bishkek, Qostanay) UTC+6": "6",
+    "Asia (Krasnoyarsk) UTC+7": "7",
+    "Asia (Irkutsk) UTC+8": "8",
+    "Asia (Yakutsk) UTC+9": "9",
+    "Asia (Vladivostok) UTC+10": "10",
+    "Asia (Magadan) UTC+11": "11",
+    "Asia (Kamchatka) UTC+12": "12",
+    "Asia (Anadyr) UTC+13": "13"
+}
+#FIXME: Поиграть с отступами для отображения длинных строк
