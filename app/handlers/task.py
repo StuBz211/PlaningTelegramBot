@@ -7,14 +7,15 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.db import tasks_crud
 from app.keyboards import render_inline_keyboard, BUTTON_TASK
 
-
 router = Router()
+
 
 class Action(str, Enum):
     DETAIL = "task_detail"
     DONE = "task_done"
     REMOVE = "task_remove"
     RETURN = "task_return"
+
 
 class TaskCallback(CallbackData, prefix="task"):
     action: Action
@@ -40,7 +41,8 @@ async def detail_tasks(callback: types.CallbackQuery, callback_data: TaskCallbac
         # "Назад": TaskCallback(action=Action.RETURN, task_id=task.pk),
     }
     reply_keyboard = render_inline_keyboard(task_key_map, row=3)
-    await callback.message.answer(f"Задача {task.title}:", reply_markup=reply_keyboard)
+    await callback.message.answer(f"Задача {task.title}:\n{task.description}", reply_markup=reply_keyboard)
+
 
 @router.callback_query(TaskCallback.filter(F.action == Action.DONE))
 async def done_task(callback: types.CallbackQuery, callback_data: TaskCallback, session: AsyncSession):
@@ -48,11 +50,11 @@ async def done_task(callback: types.CallbackQuery, callback_data: TaskCallback, 
     await callback.answer(f"Задача: {task.title} выполнена!", show_alert=True)
 
 
-
 @router.callback_query(TaskCallback.filter(F.action == Action.REMOVE))
 async def done_task(callback: types.CallbackQuery, callback_data: TaskCallback, session: AsyncSession):
     deleted_task = await tasks_crud.delete(session, pk=callback_data.task_id)
     await callback.answer(f"Задача: {deleted_task.title} удалена!", show_alert=True)
+
 
 @router.callback_query(TaskCallback.filter(F.action == Action.RETURN))
 async def done_task(callback: types.CallbackQuery, callback_data: TaskCallback, session: AsyncSession):
