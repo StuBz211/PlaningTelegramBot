@@ -1,5 +1,5 @@
-from aiogram import types, Router, Bot
-from aiogram.filters import CommandStart, Command
+from aiogram import types, Router, Bot, F
+from aiogram.filters import CommandStart, Command, StateFilter
 from aiogram.fsm.context import FSMContext
 
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -36,8 +36,15 @@ async def clear_chat(message: types.Message, bot: Bot):
     await utils.message_cleaner(bot, message.from_user.id, message.message_id, hard=True)
 
 
-@router.message()
-async def handler(message: types.Message, state: FSMContext, session: AsyncSession):
+@router.message(F.text == "Меню")
+async def return_to_menu(message: types.Message, state: FSMContext):
+    reply = keyboards.render_inline_keyboard(buttons.start_menu, 2, reply_mode=True)
+    await message.answer("Start debug message", reply_markup=reply)
+    await state.set_state(None)
+
+
+@router.message(StateFilter(None))
+async def handler(message: types.Message, session: AsyncSession):
     # separate message by newline
     title, *descriptions = message.text.split('\n')
     due_date = extract_date(title)
@@ -51,7 +58,7 @@ async def handler(message: types.Message, state: FSMContext, session: AsyncSessi
             due_date=due_date,
             description=description
         )
-        await message.answer(f"Задача добавлена: {task}")
+        await message.answer(f"Задача добавлена: {task.title}")
     else:
         note = await notes_crud.create(
             session,
@@ -59,4 +66,4 @@ async def handler(message: types.Message, state: FSMContext, session: AsyncSessi
             title=title,
             description=description
         )
-        await message.answer(f"Заметка добавлена: {note}")
+        await message.answer(f"Заметка добавлена: {note.title}", show_alert=True)
