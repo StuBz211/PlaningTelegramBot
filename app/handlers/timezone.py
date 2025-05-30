@@ -1,8 +1,11 @@
-from aiogram import Router, types
+from aiogram import Router, types, Bot
 from aiogram.filters import Command, StateFilter
 from aiogram.filters.callback_data import CallbackData
+from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.keyboards import buttons, keyboards
+from app.db import users_crud
+from app.utils import message_cleaner
 
 router = Router()
 
@@ -19,6 +22,7 @@ async def show_timezones(message: types.Message):
 
 
 @router.callback_query(UtcCallback.filter())
-async def set_timezone(callback: types.CallbackQuery):
-    #TODO: настроить запись в бд
-    await callback.answer()
+async def set_timezone(callback: types.CallbackQuery, bot: Bot, session: AsyncSession):
+    await users_crud.update(session, pk=callback.from_user.id, timezone=callback.data)
+    await message_cleaner(bot, chat_id=callback.from_user.id, message_id=callback.message.message_id+1, count=2)
+    await callback.answer(f"Timezone: {callback.data}", show_alert=True)
