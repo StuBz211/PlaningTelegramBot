@@ -1,3 +1,5 @@
+import datetime
+
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select
 
@@ -83,7 +85,20 @@ class UserCrud(CrudBase):
 
 
 class TaskCrud(CrudBase):
-    pass
+    async def select_reminding_tasks(self, session: AsyncSession):
+        current_time = datetime.datetime.now(datetime.UTC)
+
+        expression =  select(self._model).where(*[
+            self._model.is_done == False,
+            self._model.due_date <= current_time
+        ])
+        result = await session.execute(expression)
+        return result.scalars().all()
+
+    async def mark_tasks_as_done(self, session: AsyncSession, tasks):
+        for task in tasks:
+            # TODO need bulk_update!
+            await self.update(session, pk=task.pk, is_done=True)
 
 
 class NoteCrud(CrudBase):
