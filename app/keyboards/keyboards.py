@@ -15,3 +15,9 @@ def render_inline_keyboard(names_buttons: [list, dict], row=1, reply_mode=False)
             builder.button(text=name, callback_data=value)
     builder.adjust(row)
     return builder.as_markup(resize_keyboard=True)
+
+
+def create_indent_for_buttons():
+    # Думаю в перспективе сделать функцию которая при рендере клавиатуры
+    # будет добавлять отступы для корректного отображения
+    pass

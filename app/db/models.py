@@ -48,4 +48,4 @@ class Task(Base):
 
     due_date = Column(DateTime, nullable=True, default=None)
     created_at = Column(DateTime, nullable=False, default=lambda: datetime.datetime.now(datetime.UTC))
-
+    # TODO: Решить вопрос с хранением времени в UTC

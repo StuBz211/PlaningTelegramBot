@@ -54,4 +54,8 @@ timezones_cis_russia = {
     "Asia (Kamchatka) UTC+12": 12,
     "Asia (Anadyr) UTC+13": 13
 }
-#FIXME: Поиграть с отступами для отображения длинных строк
+
+done_status_buttons = {
+    False: "☑️",
+    True: "✅"
+}
