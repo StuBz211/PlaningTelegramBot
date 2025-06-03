@@ -1,4 +1,5 @@
 from enum import Enum
+from datetime import datetime
 
 from aiogram import Router, F, types
 from aiogram.filters.callback_data import CallbackData
@@ -6,6 +7,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.db import tasks_crud
 from app.keyboards import render_inline_keyboard, BUTTON_TASK
+from app.keyboards.buttons import done_status_buttons
 
 router = Router()
 
@@ -41,7 +43,12 @@ async def detail_tasks(callback: types.CallbackQuery, callback_data: TaskCallbac
         # "Назад": TaskCallback(action=Action.RETURN, task_id=task.pk),
     }
     reply_keyboard = render_inline_keyboard(task_key_map, row=3)
-    await callback.message.answer(f"Задача {task.title}:\n{task.description}", reply_markup=reply_keyboard)
+    # FIXME: Изменить кнопку выполнить если галочка зеленая
+    await callback.message.answer(
+        f"Задача {task.title} {done_status_buttons[task.is_done]}\n"
+        f"{task.description}\n"
+        f"Создана: {datetime.strftime(task.created_at, "%D %H:%M:%S")}\n"
+        f"Запланирована: {datetime.strftime(task.due_date, "%D %H:%M:%S")}", reply_markup=reply_keyboard)
 
 
 @router.callback_query(TaskCallback.filter(F.action == Action.DONE))
