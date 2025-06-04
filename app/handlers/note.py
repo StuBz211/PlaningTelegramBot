@@ -9,6 +9,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.keyboards import keyboards, BUTTON_NOTE
 from app.FSM_states.states_groop import MenuState, NoteState
 from app.db import notes_crud
+from app import utils
 
 router = Router()
 
@@ -26,12 +27,13 @@ class NoteCallback(CallbackData, prefix="note"):
 
 
 @router.message(F.text == BUTTON_NOTE)
-async def list_tasks(message: types.Message, state: FSMContext, session: AsyncSession):
+async def list_tasks(message: types.Message, bot: Bot, state: FSMContext, session: AsyncSession):
     await state.set_state(MenuState.NOTE_SELECTED)
     notes = await notes_crud.filter_by(session, user_id=message.from_user.id)
     notes = {note.title: NoteCallback(action=Action.DETAIL, note_id=note.pk) for note in notes}
     reply = keyboards.render_inline_keyboard(notes, 1, reply_mode=False)
-    await message.answer(f"Выбран режим {message.text.lower()}",
+    await utils.message_cleaner(bot, message.from_user.id, message.message_id)
+    await message.answer("-"*30,   # Разделитель к которому привязана кнопка меню (в дальнейшем пагинация)
                          reply_markup=keyboards.render_inline_keyboard(["Меню"], reply_mode=True))
     await message.answer("Заметки:", reply_markup=reply)
 
