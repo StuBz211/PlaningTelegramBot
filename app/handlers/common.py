@@ -37,13 +37,14 @@ async def help_message(message: types.Message):
 
 @router.message(Command("clear"))
 async def clear_chat(message: types.Message, bot: Bot):
-    await utils.message_cleaner(bot, message.from_user.id, message.message_id, hard=True)
+    await utils.message_cleaner(bot, message.from_user.id, message.message_id + 1, hard=True)
 
 
 @router.message(F.text == "Меню")
-async def return_to_menu(message: types.Message, state: FSMContext):
+async def return_to_menu(message: types.Message, bot: Bot, state: FSMContext):
     reply = keyboards.render_inline_keyboard(buttons.start_menu, 2, reply_mode=True)
-    await message.answer("Start debug message", reply_markup=reply)
+    await message.answer("Меню:", reply_markup=reply)
+    await utils.message_cleaner(bot, message.from_user.id, message.message_id)
     await state.set_state(None)
 
 
