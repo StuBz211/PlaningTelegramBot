@@ -14,6 +14,7 @@ class User(Base):
     username = Column(String(255), unique=True, nullable=False)
     first_name = Column(String(255), nullable=True)
     last_name = Column(String(255), nullable=True)
+    timezone = Column(String(255), nullable=True)
 
     tasks = relationship('Task', back_populates='user')
     notes = relationship("Note", back_populates="user")
@@ -47,4 +48,4 @@ class Task(Base):
 
     due_date = Column(DateTime, nullable=True, default=None)
     created_at = Column(DateTime, nullable=False, default=lambda: datetime.datetime.now(datetime.UTC))
-
+    # TODO: Решить вопрос с хранением времени в UTC

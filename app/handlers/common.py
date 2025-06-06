@@ -8,6 +8,7 @@ from app.db import users_crud, tasks_crud, notes_crud
 from app import utils
 from app.keyboards import keyboards, buttons
 from app.utils import extract_date
+from app.handlers.timezone import show_timezones
 
 router = Router()
 
@@ -23,6 +24,9 @@ async def start(message: types.Message, state: FSMContext, session: AsyncSession
     )
     rpl_markup = keyboards.render_inline_keyboard(buttons.start_menu, 2, reply_mode=True)
     await message.answer("Start debug message", reply_markup=rpl_markup)
+    if not user.timezone:
+        await message.answer("Please select your timezone.")
+        await show_timezones(message)
     await state.set_state(None)
 
 
