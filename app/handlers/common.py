@@ -24,9 +24,9 @@ async def start(message: types.Message, state: FSMContext, session: AsyncSession
     )
     rpl_markup = keyboards.render_inline_keyboard(buttons.start_menu, 2, reply_mode=True)
     await message.answer("Start debug message", reply_markup=rpl_markup)
-    # TODO: реализовать ветвление на отсутствие оффсета времени
-    await message.answer("Please select your timezone.")
-    await show_timezones(message)
+    if not user.timezone:
+        await message.answer("Please select your timezone.")
+        await show_timezones(message)
     await state.set_state(None)
 
 
@@ -50,13 +50,9 @@ async def return_to_menu(message: types.Message, state: FSMContext):
 @router.message(StateFilter(None))
 async def handler(message: types.Message, session: AsyncSession):
     # separate message by newline
-    utc_offset = users_crud.get(session, user_id=message.from_user.id)
     title, *descriptions = message.text.split('\n')
     due_date = extract_date(title)
     description = '\n'.join(descriptions) or title
-    print("*"*30)
-    print(utc_offset.__dict__)
-    print("*" * 30)
 
     if due_date:
         task = await tasks_crud.create(
