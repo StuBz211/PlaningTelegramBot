@@ -12,14 +12,15 @@ from app.middleware.database import DatabaseSessionMiddleware
 from app.handlers import common, note, task, timezone
 from app.tasks import Reminder
 
-logging.basicConfig(level=logging.INFO)
-logger = logging.getLogger()
+logging.basicConfig(level=logging.INFO, format="%(levelname)s | %(name)s: %(message)s")
+logging.getLogger("apscheduler.executors.default").disabled = True
 
 
 def get_db_session():
-    engine = create_async_engine(url=DB_URL, echo=True)
+    engine = create_async_engine(url=DB_URL, echo=False)
     session_maker = async_sessionmaker(engine, expire_on_commit=False)
     return session_maker
+
 
 def start_scheduler(bot):
     scheduler = AsyncIOScheduler()  # Запись постов в БД по расписанию
