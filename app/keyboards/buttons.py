@@ -52,7 +52,7 @@ timezones_cis_russia = {
     "Asia (Vladivostok) UTC+10": 10,
     "Asia (Magadan) UTC+11": 11,
     "Asia (Kamchatka) UTC+12": 12,
-    "Asia (Anadyr) UTC+13": 13
+    "Asia (Anadyr) UTC+13": 13      # TODO: Переписать инты на строковые кодировки <Asia/Yekaterinburg>
 }
 
 done_status_buttons = {

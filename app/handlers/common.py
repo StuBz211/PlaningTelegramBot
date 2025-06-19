@@ -7,7 +7,6 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.db import users_crud, tasks_crud, notes_crud
 from app import utils
 from app.keyboards import keyboards, buttons
-from app.utils import extract_date
 from app.handlers.timezone import show_timezones
 
 router = Router()
@@ -49,9 +48,9 @@ async def return_to_menu(message: types.Message, state: FSMContext):
 
 @router.message(StateFilter(None))
 async def handler(message: types.Message, session: AsyncSession):
-    # separate message by newline
+    user = await users_crud.get(session, user_id=message.from_user.id)
     title, *descriptions = message.text.split('\n')
-    due_date = extract_date(title)
+    due_date = utils.parse_user_datetime(title, user.timezone)
     description = '\n'.join(descriptions) or title
 
     if due_date:

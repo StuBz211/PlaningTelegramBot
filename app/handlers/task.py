@@ -1,5 +1,5 @@
 from enum import Enum
-from datetime import datetime, timedelta
+from datetime import datetime
 
 from aiogram import Router, F, types
 from aiogram.filters.callback_data import CallbackData
@@ -8,6 +8,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.db import tasks_crud, users_crud
 from app.keyboards import render_inline_keyboard, BUTTON_TASK
 from app.keyboards.buttons import done_status_buttons
+from app.utils import utc_to_local_tz
 
 router = Router()
 
@@ -37,8 +38,6 @@ async def list_tasks(message: types.Message, session: AsyncSession):
 async def detail_tasks(callback: types.CallbackQuery, callback_data: TaskCallback, session: AsyncSession):
     task = await tasks_crud.get(session, pk=callback_data.task_id)
     user = await users_crud.get(session, user_id=callback.from_user.id)
-    tz = timedelta(hours=int(user.timezone.split("+")[1]))
-    # TODO: Определиться с форматом хранения таймзоны
 
     task_key_map = {
         'Выполнить': TaskCallback(action=Action.DONE, task_id=task.pk),
@@ -55,8 +54,9 @@ async def detail_tasks(callback: types.CallbackQuery, callback_data: TaskCallbac
     await callback.message.answer(
         f"Задача {task.title} {done_status_buttons[task.is_done]}\n"
         f"{task.description}\n"
-        f"Создана: {datetime.strftime(task.created_at + tz, "%d/%m/%Y %H:%M:%S")}\n"
-        f"Запланирована: {datetime.strftime(task.due_date, "%d/%m/%Y %H:%M:%S")}", reply_markup=reply_keyboard)
+        f"Создана: {datetime.strftime(utc_to_local_tz(task.created_at, user.timezone), "%d/%m/%Y %H:%M:%S")}\n"
+        f"Запланирована: {datetime.strftime(utc_to_local_tz(task.due_date, user.timezone), "%d/%m/%Y %H:%M:%S")}",
+        reply_markup=reply_keyboard)
 
 
 @router.callback_query(TaskCallback.filter(F.action == Action.DONE))
