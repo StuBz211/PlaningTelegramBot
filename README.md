@@ -85,3 +85,9 @@ uv run alembic downgrade 0001
 docker compose exec app uv run alembic upgrade 0001 
 
 ```
+
+### Test
+Start all test
+```shell
+uv run pytes
+```

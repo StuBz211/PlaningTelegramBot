@@ -22,8 +22,9 @@ def string_spliter_gen(txt: str):
 
 
 def extract_date(txt: str):
+    settings = {'PREFER_DATES_FROM': 'future'}
     for msg in string_spliter_gen(txt):
-        dt = dateparser.parse(msg, languages=['ru', 'en'])
+        dt = dateparser.parse(msg, languages=['ru', 'en'], settings=settings)
         if dt:
             return dt
     return None
