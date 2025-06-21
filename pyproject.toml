@@ -15,5 +15,14 @@ dependencies = [
 
 [dependency-groups]
 dev = [
+    "aiogram-mock",
+    "pytest>=8.4.0",
     "ruff==0.11.6",
 ]
+
+[tool.uv.sources]
+aiogram-mock = { git = "https://github.com/hicebank/aiogram-mock" }
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+disable_test_id_escaping_and_forfeit_all_rights_to_community_support = true
