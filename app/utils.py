@@ -1,28 +1,10 @@
 from aiogram import Bot
 import aiogram.exceptions
-import logging
 import dateparser
-from functools import wraps
-from datetime import datetime, timedelta
+from datetime import datetime
+from zoneinfo import ZoneInfo
 
-debug_logger = logging.getLogger("DEBUGGER")
-
-
-def debug(func):
-    @wraps(func)
-    def wrapper(*args, **kwargs):
-        result = func(*args, **kwargs)
-        debug_logger.info(f"{'*' * 50}"
-                          f"{'\n' * 3}"
-                          f"{func.__name__}\n"
-                          f"{func.__dict__}args:\n"
-                          f"{args}kwargs:\n"
-                          f"{kwargs}return:\n"
-                          f"{result}"
-                          f"{'\n' * 3}"
-                          f"{'*' * 67}")
-
-    return wrapper
+from app.debug_log_wrapper import debug
 
 
 async def message_cleaner(bot: Bot, chat_id: int, message_id: int, count=100, hard=False) -> None:
@@ -42,14 +24,6 @@ def string_spliter_gen(txt: str):
         yield ' '.join(split_text_list[i:])  # FIXME: При записи "12:15 Задача" парсинг времени не происходит
 
 
-def extract_date(txt: str):
-    for msg in string_spliter_gen(txt):
-        dt = dateparser.parse(msg, languages=['ru', 'en'])
-        if dt:
-            return dt
-    return None
-
-
 @debug
 def parse_user_datetime(txt: str, user_tz: str):
     if user_tz is None:
@@ -67,10 +41,11 @@ def parse_user_datetime(txt: str, user_tz: str):
     return None
 
 
-def utc_to_local_tz(utc_dt: datetime, user_tz: str) -> datetime:
-    if user_tz is None:
-        offset = 0
+@debug
+def convert_dt_to_tz(utc_dt: datetime, user_tz: str) -> datetime:
+    if user_tz:
+        user_tz = ZoneInfo(user_tz)
     else:
-        offset = int(user_tz.split("+")[1])
-    local_tz = utc_dt + timedelta(hours=offset)
+        user_tz = "UTC"
+    local_tz = utc_dt.astimezone(user_tz)
     return local_tz

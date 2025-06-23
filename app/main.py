@@ -1,5 +1,4 @@
 import asyncio
-import logging
 
 from aiogram import Bot, Dispatcher
 from aiogram.fsm.storage.memory import MemoryStorage
@@ -11,9 +10,7 @@ from app.config import TOKEN, DB_URL, REMINDER_INTERVAL
 from app.middleware.database import DatabaseSessionMiddleware
 from app.handlers import common, note, task, timezone
 from app.tasks import Reminder
-
-logging.basicConfig(level=logging.INFO, format="%(levelname)s | %(name)s: %(message)s")
-logging.getLogger("apscheduler.executors.default").disabled = True
+from app.logging_config import setup_logging
 
 
 def get_db_session():
@@ -51,4 +48,5 @@ async def main():
 
 
 if __name__ == '__main__':
+    setup_logging()
     asyncio.run(main())
