@@ -2,7 +2,7 @@ import pytest
 
 from datetime import datetime, timedelta
 
-from app.utils import extract_date
+from app.utils import parse_user_datetime
 from app.tests.utils import date_constructor
 
 
@@ -18,7 +18,7 @@ from app.tests.utils import date_constructor
 )
 def test_related_extraction(text, expected_delta):
     # .replace(microsecond=0) to ignore microseconds.
-    assert extract_date(text).replace(microsecond=0) == (datetime.now() + expected_delta).replace(microsecond=0)
+    assert parse_user_datetime(text, "Asia/Yekaterinburg").replace(microsecond=0) == (datetime.now() + expected_delta).replace(microsecond=0)
 
 
 
@@ -31,6 +31,6 @@ def test_related_extraction(text, expected_delta):
     ]
 )
 def test_simple_extraction(text, date_dict):
-    extracted_date = extract_date(text)
+    extracted_date = parse_user_datetime(text, "Asia/Yekaterinburg")
     expected_date = date_constructor(**date_dict)
     assert extracted_date == expected_date
