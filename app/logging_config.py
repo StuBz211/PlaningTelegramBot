@@ -1,0 +1,30 @@
+import logging
+
+
+def setup_logging():
+    common_handler = logging.StreamHandler()
+    common_formatter = logging.Formatter("%(levelname)s | %(name)s: %(message)s")
+    common_handler.setFormatter(common_formatter)
+
+    # aiogram
+    logger_aiogram = logging.getLogger("aiogram")
+    logger_aiogram.setLevel(logging.INFO)
+    logger_aiogram.addHandler(common_handler)
+    # logger_aiogram.propagate = False
+
+    # apscheduler
+    logger_apscheduler = logging.getLogger("apscheduler")
+    logger_apscheduler.setLevel(logging.INFO)
+    logger_apscheduler.addHandler(common_handler)
+    # logger_apscheduler.propagate = False
+
+    # debugger
+    logger_debug = logging.getLogger("DEBUGGER")
+    logger_debug.setLevel(logging.DEBUG)
+    debug_handler = logging.StreamHandler()
+    debug_formatter = logging.Formatter(f"{'*' * 20}[%(name)s]{'*' * 20}\n\n%(message)s\n\n{'*' * 50}")
+    debug_handler.setFormatter(debug_formatter)
+    logger_debug.addHandler(debug_handler)
+
+    # mute
+    logging.getLogger("apscheduler.executors.default").disabled = True
