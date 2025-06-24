@@ -1,5 +1,5 @@
-BUTTON_NOTE = 'Заметки'
-BUTTON_TASK = 'Задачи'
+BUTTON_NOTE = "Заметки"
+BUTTON_TASK = "Задачи"
 
 start_menu = [
     BUTTON_NOTE,
@@ -7,35 +7,35 @@ start_menu = [
 ]
 
 timezone_map = {
-    "Europe/Kaliningrad": "Europe/Kaliningrad",
-    "Europe/Moscow": "Europe/Moscow",
-    "Europe/Volgograd": "Europe/Volgograd",
-    "Europe/Samara": "Europe/Samara",
-    "Asia/Yekaterinburg": "Asia/Yekaterinburg",
-    "Asia/Omsk": "Asia/Omsk",
-    "Asia/Krasnoyarsk": "Asia/Krasnoyarsk",
-    "Asia/Irkutsk": "Asia/Irkutsk",
-    "Asia/Yakutsk": "Asia/Yakutsk",
-    "Asia/Vladivostok": "Asia/Vladivostok",
-    "Asia/Magadan": "Asia/Magadan",
-    "Asia/Kamchatka": "Asia/Kamchatka",
-    "Asia/Anadyr": "Asia/Anadyr",
-    "Europe/Kiev": "Europe/Kiev",
-    "Europe/Uzhgorod": "Europe/Uzhgorod",
-    "Europe/Zaporozhye": "Europe/Zaporozhye",
-    "Europe/Minsk": "Europe/Minsk",
-    "Asia/Almaty": "Asia/Almaty",
-    "Asia/Qostanay": "Asia/Qostanay",
-    "Asia/Aqtobe": "Asia/Aqtobe",
-    "Asia/Aqtau": "Asia/Aqtau",
-    "Asia/Yerevan": "Asia/Yerevan",
-    "Asia/Tbilisi": "Asia/Tbilisi",
-    "Asia/Baku": "Asia/Baku",
-    "Europe/Chisinau": "Europe/Chisinau",
-    "Asia/Bishkek": "Asia/Bishkek",
-    "Asia/Dushanbe": "Asia/Dushanbe",
-    "Asia/Tashkent": "Asia/Tashkent",
-    "Asia/Ashgabat": "Asia/Ashgabat",
+    "(+2) Europe/Kaliningrad": "Europe/Kaliningrad",
+    "(+3) Europe/Moscow": "Europe/Moscow",
+    "(+3) Europe/Volgograd": "Europe/Volgograd",
+    "(+4) Europe/Samara": "Europe/Samara",
+    "(+5) Asia/Yekaterinburg": "Asia/Yekaterinburg",
+    "(+6) Asia/Omsk": "Asia/Omsk",
+    "(+7) Asia/Krasnoyarsk": "Asia/Krasnoyarsk",
+    "(+8) Asia/Irkutsk": "Asia/Irkutsk",
+    "(+9) Asia/Yakutsk": "Asia/Yakutsk",
+    "(+10) Asia/Vladivostok": "Asia/Vladivostok",
+    "(+11) Asia/Magadan": "Asia/Magadan",
+    "(+12) Asia/Kamchatka": "Asia/Kamchatka",
+    "(+12) Asia/Anadyr": "Asia/Anadyr",
+    "(+3) Europe/Kiev": "Europe/Kiev",
+    "(+3) Europe/Uzhgorod": "Europe/Uzhgorod",
+    "(+3) Europe/Zaporozhye": "Europe/Zaporozhye",
+    "(+3) Europe/Minsk": "Europe/Minsk",
+    "(+5) Asia/Almaty": "Asia/Almaty",
+    "(+5) Asia/Qostanay": "Asia/Qostanay",
+    "(+5) Asia/Aqtobe": "Asia/Aqtobe",
+    "(+5) Asia/Aqtau": "Asia/Aqtau",
+    "(+4) Asia/Yerevan": "Asia/Yerevan",
+    "(+4) Asia/Tbilisi": "Asia/Tbilisi",
+    "(+4) Asia/Baku": "Asia/Baku",
+    "(+3) Europe/Chisinau": "Europe/Chisinau",
+    "(+6) Asia/Bishkek": "Asia/Bishkek",
+    "(+5) Asia/Dushanbe": "Asia/Dushanbe",
+    "(+5) Asia/Tashkent": "Asia/Tashkent",
+    "(+5) Asia/Ashgabat": "Asia/Ashgabat"
 }
 
 done_status_buttons = {

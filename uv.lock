@@ -29,14 +29,6 @@ wheels = [
 ]
 
 [[package]]
-name = "aiogram-mock"
-version = "0.0.1"
-source = { git = "https://github.com/hicebank/aiogram-mock#32f2f138362c7e75302b8a4c23f8174f46b3d005" }
-dependencies = [
-    { name = "aiogram" },
-]
-
-[[package]]
 name = "aiohappyeyeballs"
 version = "2.6.1"
 source = { registry = "https://pypi.org/simple" }
@@ -437,7 +429,6 @@ dependencies = [
 
 [package.dev-dependencies]
 dev = [
-    { name = "aiogram-mock" },
     { name = "pytest" },
     { name = "ruff" },
 ]
@@ -454,7 +445,6 @@ requires-dist = [
 
 [package.metadata.requires-dev]
 dev = [
-    { name = "aiogram-mock", git = "https://github.com/hicebank/aiogram-mock" },
     { name = "pytest", specifier = ">=8.4.0" },
     { name = "ruff", specifier = "==0.11.6" },
 ]
