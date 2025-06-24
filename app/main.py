@@ -6,11 +6,10 @@ from apscheduler.schedulers.asyncio import AsyncIOScheduler
 
 from sqlalchemy.ext.asyncio import create_async_engine, async_sessionmaker
 
-from app.config import TOKEN, DB_URL, REMINDER_INTERVAL
+from app.config import TOKEN, DB_URL, REMINDER_INTERVAL, setup_logging
 from app.middleware.database import DatabaseSessionMiddleware
 from app.handlers import common, note, task, timezone
 from app.tasks import Reminder
-from app.logging_config import setup_logging
 
 
 def get_db_session():
@@ -28,6 +27,7 @@ def start_scheduler(bot):
 
 
 async def main():
+    setup_logging()
     bot = Bot(token=TOKEN)
     storage = MemoryStorage()
 
@@ -48,5 +48,4 @@ async def main():
 
 
 if __name__ == '__main__':
-    setup_logging()
     asyncio.run(main())
