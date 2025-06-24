@@ -6,53 +6,36 @@ start_menu = [
     BUTTON_TASK
 ]
 
-title_notes = {
-        "Список покупок": "note_1",
-        "Перечень расходников": "note_2",
-        "Литература": "note_3",
-        "Идеи": "note_4",
-        "Прочее": "note_5"
-}
-
-text_notes = {
-        "note_1": """
-1. Хлеб
-2. Молоко
-3. Яйца"
-4. Куриное филе""",
-        "note_2": """1. Болты
-2. Гайки
-3. Уплотнители
-4. Смазка
-5. Тросик""",
-        "note_3": """1. Терри Прачет - Цвет Волшебства
-2. Макс Фрай - Магахонские лисы
-""",
-        "note_4": """1. Реализовать смену заметки
-в одном сообщении
-2. Реализовать редактирование списка
-""",
-        "note_5": """Ложиться спать пораньше"""
-}
-
-edit_notes = {
-        "Редактировать": "edit_note",
-        "Удалить": "del_note"
-}
-
-timezones_cis_russia = {
-    "Europe (Kaliningrad, Chisinau, Kiev) UTC+2": 2,
-    "Europe (Moscow, Minsk) UTC+3": 3,
-    "Europe (Samara), Asia (Baku, Yerevan) UTC+4": 4,
-    "Asia (Yekaterinburg, Dushanbe) UTC+5": 5,
-    "Asia (Omsk, Bishkek, Qostanay) UTC+6": 6,
-    "Asia (Krasnoyarsk) UTC+7": 7,
-    "Asia (Irkutsk) UTC+8": 8,
-    "Asia (Yakutsk) UTC+9": 9,
-    "Asia (Vladivostok) UTC+10": 10,
-    "Asia (Magadan) UTC+11": 11,
-    "Asia (Kamchatka) UTC+12": 12,
-    "Asia (Anadyr) UTC+13": 13
+timezone_map = {
+    "Europe/Kaliningrad": "Europe/Kaliningrad",
+    "Europe/Moscow": "Europe/Moscow",
+    "Europe/Volgograd": "Europe/Volgograd",
+    "Europe/Samara": "Europe/Samara",
+    "Asia/Yekaterinburg": "Asia/Yekaterinburg",
+    "Asia/Omsk": "Asia/Omsk",
+    "Asia/Krasnoyarsk": "Asia/Krasnoyarsk",
+    "Asia/Irkutsk": "Asia/Irkutsk",
+    "Asia/Yakutsk": "Asia/Yakutsk",
+    "Asia/Vladivostok": "Asia/Vladivostok",
+    "Asia/Magadan": "Asia/Magadan",
+    "Asia/Kamchatka": "Asia/Kamchatka",
+    "Asia/Anadyr": "Asia/Anadyr",
+    "Europe/Kiev": "Europe/Kiev",
+    "Europe/Uzhgorod": "Europe/Uzhgorod",
+    "Europe/Zaporozhye": "Europe/Zaporozhye",
+    "Europe/Minsk": "Europe/Minsk",
+    "Asia/Almaty": "Asia/Almaty",
+    "Asia/Qostanay": "Asia/Qostanay",
+    "Asia/Aqtobe": "Asia/Aqtobe",
+    "Asia/Aqtau": "Asia/Aqtau",
+    "Asia/Yerevan": "Asia/Yerevan",
+    "Asia/Tbilisi": "Asia/Tbilisi",
+    "Asia/Baku": "Asia/Baku",
+    "Europe/Chisinau": "Europe/Chisinau",
+    "Asia/Bishkek": "Asia/Bishkek",
+    "Asia/Dushanbe": "Asia/Dushanbe",
+    "Asia/Tashkent": "Asia/Tashkent",
+    "Asia/Ashgabat": "Asia/Ashgabat",
 }
 
 done_status_buttons = {
