@@ -2,7 +2,7 @@ import pytest
 
 from datetime import datetime, timedelta, UTC
 
-from app.utils import parse_user_datetime
+from app.utils import parse_user_datetime, convert_dt_to_tz
 from app.tests.utils import date_constructor
 
 
@@ -18,7 +18,7 @@ from app.tests.utils import date_constructor
 )
 def test_related_extraction(text, expected_delta):
     # .replace(microsecond=0) to ignore microseconds.
-    assert parse_user_datetime(text, None).replace(microsecond=0) == (datetime.now(UTC) + expected_delta).replace(
+    assert parse_user_datetime(text, "UTC").replace(microsecond=0) == (datetime.now(UTC) + expected_delta).replace(
         microsecond=0)
 
 
@@ -31,6 +31,12 @@ def test_related_extraction(text, expected_delta):
     ]
 )
 def test_simple_extraction(text, date_dict):
-    extracted_date = parse_user_datetime(text, None)
+    extracted_date = parse_user_datetime(text, "UTC")
     expected_date = date_constructor(**date_dict)
     assert extracted_date == expected_date
+
+
+def test_simple_datetime_convert():
+    dt_now = datetime.now(UTC.utc)
+    assert convert_dt_to_tz(dt_now, 'Asia/Yekaterinburg').utcoffset() == timedelta(hours=5)
+    assert convert_dt_to_tz(dt_now, 'Europe/Moscow').utcoffset() == timedelta(hours=3)
