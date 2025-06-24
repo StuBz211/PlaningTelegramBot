@@ -6,7 +6,7 @@ start_menu = [
     BUTTON_TASK
 ]
 
-tz_list = {
+timezone_map = {
     "Europe/Kaliningrad": "Europe/Kaliningrad",
     "Europe/Moscow": "Europe/Moscow",
     "Europe/Volgograd": "Europe/Volgograd",

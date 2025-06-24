@@ -4,7 +4,7 @@ import dateparser
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
-from app.debug_log_wrapper import debug
+from app.tools import debug
 
 
 async def message_cleaner(bot: Bot, chat_id: int, message_id: int, count=100, hard=False) -> None:
@@ -46,6 +46,6 @@ def convert_dt_to_tz(utc_dt: datetime, user_tz: str) -> datetime:
     if user_tz:
         user_tz = ZoneInfo(user_tz)
     else:
-        user_tz = "UTC"
+        user_tz = ZoneInfo("UTC")
     local_tz = utc_dt.astimezone(user_tz)
     return local_tz

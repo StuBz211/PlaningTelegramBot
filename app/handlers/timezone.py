@@ -5,7 +5,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.keyboards import buttons, keyboards
 from app.db import users_crud
-from app.utils import message_cleaner, debug
+from app.utils import message_cleaner
 
 router = Router()
 
@@ -14,10 +14,9 @@ class UtcCallback(CallbackData, prefix="UTC", sep="="):
     offset: str
 
 
-@debug
 @router.message(Command("timezone"), StateFilter(None))
 async def show_timezones(message: types.Message):
-    utc_list = {utc.ljust(100): UtcCallback(offset=offset) for utc, offset in buttons.tz_list.items()}
+    utc_list = {utc.ljust(100): UtcCallback(offset=offset) for utc, offset in buttons.timezone_map.items()}
     reply = keyboards.render_inline_keyboard(utc_list, row=1, reply_mode=False)
     await message.answer("select utc:", reply_markup=reply)
 
