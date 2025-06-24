@@ -1,7 +1,10 @@
 from aiogram import Bot
 import aiogram.exceptions
-
 import dateparser
+from datetime import datetime
+from zoneinfo import ZoneInfo
+
+from app.tools import debug
 
 
 async def message_cleaner(bot: Bot, chat_id: int, message_id: int, count=100, hard=False) -> None:
@@ -18,13 +21,31 @@ def string_spliter_gen(txt: str):
     split_text_list = txt.split()
     count = len(split_text_list)
     for i in range(count):
-        yield ' '.join(split_text_list[i:])
+        yield ' '.join(split_text_list[i:])  # FIXME: При записи "12:15 Задача" парсинг времени не происходит
 
 
-def extract_date(txt: str):
-    settings = {'PREFER_DATES_FROM': 'future'}
+@debug
+def parse_user_datetime(txt: str, user_tz: str):
+    if user_tz is None:
+        user_tz = "UTC"
+    settings = {
+        'TIMEZONE': user_tz,
+        'RETURN_AS_TIMEZONE_AWARE': True,
+        'TO_TIMEZONE': 'UTC',
+        'PREFER_DATES_FROM': 'future',
+    }
     for msg in string_spliter_gen(txt):
-        dt = dateparser.parse(msg, languages=['ru', 'en'], settings=settings)
-        if dt:
-            return dt
+        dt_utc = dateparser.parse(msg, languages=['ru', 'en'], settings=settings)
+        if dt_utc:
+            return dt_utc
     return None
+
+
+@debug
+def convert_dt_to_tz(utc_dt: datetime, user_tz: str) -> datetime:
+    if user_tz:
+        user_tz = ZoneInfo(user_tz)
+    else:
+        user_tz = ZoneInfo("UTC")
+    local_tz = utc_dt.astimezone(user_tz)
+    return local_tz
