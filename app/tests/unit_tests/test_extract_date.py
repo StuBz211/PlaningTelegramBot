@@ -36,7 +36,13 @@ def test_simple_extraction(text, date_dict):
     assert extracted_date == expected_date
 
 
+def test_none_tz_extraction():
+    extracted_date = parse_user_datetime("Поход к врачу 15 сентября в 15:43", None)
+    expected_date = date_constructor(**dict(next_year=True, month=9, day=15, hour=15, minute=43))
+    assert extracted_date == expected_date
+
 def test_simple_datetime_convert():
     dt_now = datetime.now(UTC.utc)
+    assert convert_dt_to_tz(dt_now, None).utcoffset() == timedelta(hours=0)
     assert convert_dt_to_tz(dt_now, 'Asia/Yekaterinburg').utcoffset() == timedelta(hours=5)
     assert convert_dt_to_tz(dt_now, 'Europe/Moscow').utcoffset() == timedelta(hours=3)
