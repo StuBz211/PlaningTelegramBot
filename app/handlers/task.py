@@ -1,5 +1,4 @@
 from enum import Enum
-from datetime import datetime
 
 from aiogram import Router, F, types
 from aiogram.filters.callback_data import CallbackData
@@ -29,8 +28,12 @@ class TaskCallback(CallbackData, prefix="task"):
 async def list_tasks(message: types.Message, session: AsyncSession):
     tasks = await tasks_crud.filter_by(session, user_id=message.from_user.id)
     # TODO Add prerender layer.
-    tasks = {task.title + done_status_buttons[task.is_done]: TaskCallback(action=Action.DETAIL, task_id=task.pk) for task in tasks}
+    tasks = {f"{done_status_buttons[task.is_done]} {task.title.ljust(100)}": TaskCallback(action=Action.DETAIL,
+                                                                                          task_id=task.pk) for task in
+             tasks}
     reply = render_inline_keyboard(tasks, 1, reply_mode=False)
+    await message.answer(f"Выбран режим {message.text.lower()}",
+                         reply_markup=render_inline_keyboard(["Меню"], reply_mode=True))
     await message.answer("Задачи:", reply_markup=reply)
 
 
