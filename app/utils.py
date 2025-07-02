@@ -25,9 +25,10 @@ def string_spliter_gen(txt: str):
 
 
 @debug
-def parse_user_datetime(txt: str, user_tz: str):
-    if user_tz is None:
+def parse_user_datetime(txt: str, user_tz: str = "UTC"):
+    if not user_tz:
         user_tz = "UTC"
+
     settings = {
         'TIMEZONE': user_tz,
         'RETURN_AS_TIMEZONE_AWARE': True,
@@ -42,10 +43,10 @@ def parse_user_datetime(txt: str, user_tz: str):
 
 
 @debug
-def convert_dt_to_tz(utc_dt: datetime, user_tz: str) -> datetime:
-    if user_tz:
-        user_tz = ZoneInfo(user_tz)
-    else:
-        user_tz = ZoneInfo("UTC")
+def convert_dt_to_tz(utc_dt: datetime, user_tz: str = "UTC") -> datetime:
+    if not user_tz:
+        user_tz = "UTC"
+
+    user_tz = ZoneInfo(user_tz)
     local_tz = utc_dt.astimezone(user_tz)
     return local_tz
