@@ -22,7 +22,7 @@ def string_spliter_gen(txt: str):
     count = len(split_text_list)
     for i in range(count):
         yield ' '.join(split_text_list[i:])  # FIXME: При записи "12:15 Задача" парсинг времени не происходит
-
+    # FIXME: Нужно достать отдельно название без даты
 
 @debug
 def parse_user_datetime(txt: str, user_tz: str = "UTC"):
