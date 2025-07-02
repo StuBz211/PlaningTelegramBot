@@ -41,8 +41,8 @@ def get_user_id(session, desired_id: int = None) -> int | None:
 def add_test_notes(session, user_id: int, amount: int = 5) -> None:
     data = [
         Note(
-            title=f"test_note_title{i}",
-            description=f"test_note_description{i}",
+            title=f"test_note_title_{i}",
+            description=f"test_note_description_{i}",
             user_id=user_id
         ) for i in range(1, amount + 1)
     ]
@@ -81,6 +81,7 @@ def main():
     parser.add_argument("-t", "--task", action="store_true", help="Add task test fields")
     parser.add_argument("-c", "--clear", action="store_true", help="Clears the database")
     parser.add_argument("-id", "--user_id", type=int, help="Select user id")
+    parser.add_argument("-T", "--Total", type=int, help="Number of records to integrate")
 
     # checks
     if len(sys.argv) == 1:
@@ -105,10 +106,10 @@ def main():
 
         # executing
         if args.note:
-            add_test_notes(session, user_id)
+            add_test_notes(session, user_id, args.Total)
             print("DB tester: Test notes is added.")
         if args.task:
-            add_test_tasks(session, user_id)
+            add_test_tasks(session, user_id, args.Total)
             print("DB tester: Test tasks is added.")
         if args.clear:
             clear_db(session)
