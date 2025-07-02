@@ -8,6 +8,7 @@ from app.db import tasks_crud, users_crud
 from app.keyboards import render_inline_keyboard, BUTTON_TASK
 from app.keyboards.buttons import done_status_buttons
 from app.utils import convert_dt_to_tz
+from app.config import format_date
 
 router = Router()
 
@@ -57,8 +58,7 @@ async def detail_tasks(callback: types.CallbackQuery, callback_data: TaskCallbac
     await callback.message.answer(
         f"Задача {task.title} {done_status_buttons[task.is_done]}\n"
         f"{task.description}\n"
-        f"Создана: {convert_dt_to_tz(task.created_at, user.timezone)}\n"
-        f"Запланирована: {convert_dt_to_tz(task.due_date, user.timezone)}",
+        f"Запланирована: {format_date(convert_dt_to_tz(task.due_date, user.timezone))}",
         reply_markup=reply_keyboard)
 
 

@@ -10,6 +10,7 @@ from app.db import users_crud, tasks_crud, notes_crud
 from app import utils
 from app.keyboards import keyboards, buttons
 from app.handlers.timezone import show_timezones
+from app.config import format_date, BotAnswers
 
 router = Router()
 
@@ -24,7 +25,7 @@ async def start(message: types.Message, state: FSMContext, session: AsyncSession
         last_name=message.from_user.last_name
     )
     rpl_markup = keyboards.render_inline_keyboard(buttons.start_menu, 2, reply_mode=True)
-    await message.answer("Start debug message", reply_markup=rpl_markup)
+    await message.answer(BotAnswers.START, reply_markup=rpl_markup)
     if not user.timezone:
         await message.answer("Please select your timezone.")
         await show_timezones(message)
@@ -33,7 +34,7 @@ async def start(message: types.Message, state: FSMContext, session: AsyncSession
 
 @router.message(Command('help'))
 async def help_message(message: types.Message):
-    await message.answer("Help message with all commands", )
+    await message.answer(BotAnswers.HELP)
 
 
 @router.message(Command("clear"))
@@ -44,7 +45,7 @@ async def clear_chat(message: types.Message, bot: Bot):
 @router.message(F.text == "Меню")
 async def return_to_menu(message: types.Message, state: FSMContext):
     reply = keyboards.render_inline_keyboard(buttons.start_menu, 2, reply_mode=True)
-    await message.answer("Start debug message", reply_markup=reply)
+    await message.answer("Выберите раздел:", reply_markup=reply)
     await state.set_state(None)
 
 
@@ -63,7 +64,8 @@ async def handler(message: types.Message, session: AsyncSession):
             due_date=due_date,
             description=description
         )
-        await message.answer(f"Задача добавлена: {task.title}")
+        due_date_for_message = utils.convert_dt_to_tz(task.due_date, user.timezone)
+        await message.answer(f"Задача {task.title}\nзапланирована на {format_date(due_date_for_message)}")
     else:
         note = await notes_crud.create(
             session,
@@ -71,4 +73,4 @@ async def handler(message: types.Message, session: AsyncSession):
             title=title,
             description=description
         )
-        await message.answer(f"Заметка добавлена: {note.title}", show_alert=True)
+        await message.answer(f"Заметка {note.title} создана", show_alert=True)

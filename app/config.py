@@ -1,6 +1,6 @@
 import os
 import logging
-
+from datetime import datetime
 
 TOKEN = os.environ.get('TOKEN')
 DB_URL = os.environ.get('DB_URL')
@@ -35,3 +35,15 @@ def setup_logging():
 
     # mute
     logging.getLogger("apscheduler.executors.default").disabled = True
+
+
+def format_date(date: datetime) -> str:
+    return date.strftime("%d.%m.%y %H:%M")
+
+
+class BotAnswers(str):
+    START = """
+/help
+/timezone
+    """
+    HELP = "help message"
