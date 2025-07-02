@@ -6,7 +6,7 @@ from aiogram.filters import StateFilter
 from aiogram.fsm.context import FSMContext
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.keyboards import keyboards, BUTTON_NOTE
+from app.keyboards import render_inline_keyboard, BUTTON_NOTE
 from app.FSM_states.states_groop import MenuState, NoteState
 from app.db import notes_crud
 
@@ -29,10 +29,10 @@ class NoteCallback(CallbackData, prefix="note"):
 async def list_tasks(message: types.Message, state: FSMContext, session: AsyncSession):
     await state.set_state(MenuState.NOTE_SELECTED)
     notes = await notes_crud.filter_by(session, user_id=message.from_user.id)
-    notes = {note.title: NoteCallback(action=Action.DETAIL, note_id=note.pk) for note in notes}
-    reply = keyboards.render_inline_keyboard(notes, 1, reply_mode=False)
+    notes = {note.title.ljust(100): NoteCallback(action=Action.DETAIL, note_id=note.pk) for note in notes}
+    reply = render_inline_keyboard(notes, 1, reply_mode=False)
     await message.answer(f"Выбран режим {message.text.lower()}",
-                         reply_markup=keyboards.render_inline_keyboard(["Меню"], reply_mode=True))
+                         reply_markup=render_inline_keyboard(["Меню"], reply_mode=True))
     await message.answer("Заметки:", reply_markup=reply)
 
 
@@ -44,7 +44,7 @@ async def detail_notes(callback: types.CallbackQuery, callback_data: NoteCallbac
         'Изменить': NoteCallback(action=Action.EDIT, note_id=note.pk),
         'Удалить': NoteCallback(action=Action.REMOVE, note_id=note.pk)
     }
-    reply = keyboards.render_inline_keyboard(edit_note_key, row=2, reply_mode=False)
+    reply = render_inline_keyboard(edit_note_key, row=2, reply_mode=False)
     await callback.message.answer(f"""Заметка {note.title}:\n{note.description}""", reply_markup=reply)
 
 

@@ -12,7 +12,6 @@ class CrudBase:
     def __init__(self, model):
         self._model = model
 
-
     async def get_all(self, session: AsyncSession, limit=None, offset=None):
         expression = select(self._model).limit(limit).offset(offset)
         result = await session.execute(expression)
@@ -47,6 +46,14 @@ class CrudBase:
         result = await session.execute(expression)
         return result.scalars().first()
 
+    # FIXME
+    # async def pag_get(self, session: AsyncSession, cursor: int = 0, limit: int = 5):
+    #     stmt = select(self._model).where(self._model.pk > cursor).order_by(self._model.pk).limit(limit)
+    #     elements = await session.execute(stmt)
+    #
+    #     result = elements.scalars().all()
+    #     return result
+
     async def create(self, session: AsyncSession, **kwargs):
         self._prepare_filter(**kwargs)
         obj = self._model(**kwargs)
@@ -69,7 +76,7 @@ class CrudBase:
         await session.commit()
         return obj
 
-    async def get_or_create(self, session: AsyncSession, defaults: dict=None, **kwargs):
+    async def get_or_create(self, session: AsyncSession, defaults: dict = None, **kwargs):
         obj = await self.get(session, **kwargs)
         if not obj:
             params = dict(kwargs)
@@ -88,7 +95,7 @@ class TaskCrud(CrudBase):
     async def select_reminding_tasks(self, session: AsyncSession):
         current_time = datetime.datetime.now(datetime.UTC)
 
-        expression =  select(self._model).where(*[
+        expression = select(self._model).where(*[
             self._model.is_done == False,
             self._model.due_date <= current_time
         ])
@@ -103,7 +110,6 @@ class TaskCrud(CrudBase):
 
 class NoteCrud(CrudBase):
     pass
-
 
 
 users_crud = UserCrud(User)
