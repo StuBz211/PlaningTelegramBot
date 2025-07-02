@@ -27,14 +27,18 @@ async def start(message: types.Message, state: FSMContext, session: AsyncSession
     rpl_markup = keyboards.render_inline_keyboard(buttons.start_menu, 2, reply_mode=True)
     await message.answer(BotAnswers.START, reply_markup=rpl_markup)
     if not user.timezone:
-        await message.answer("Please select your timezone.")
         await show_timezones(message)
     await state.set_state(None)
 
 
-@router.message(Command('help'))
+@router.message(Command("help"))
 async def help_message(message: types.Message):
     await message.answer(BotAnswers.HELP)
+
+
+@router.message(Command("examples"))
+async def examples_message(message: types.Message):
+    await message.answer(BotAnswers.EXAMPLES)
 
 
 @router.message(Command("clear"))
