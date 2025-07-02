@@ -17,11 +17,11 @@ class TimezoneCallback(CallbackData, prefix="timezone"):
 @router.message(Command("timezone"), StateFilter(None))
 async def show_timezones(message: types.Message):
     timezone_buttons_map = {
-        pretty_timezone.ljust(100): TimezoneCallback(timezone=timezone)
+        pretty_timezone: TimezoneCallback(timezone=timezone)
         for pretty_timezone, timezone in buttons.timezone_map.items()
     }
-    reply = keyboards.render_inline_keyboard(timezone_buttons_map, row=1, reply_mode=False)
-    await message.answer("select utc:", reply_markup=reply)
+    reply = keyboards.render_inline_keyboard(timezone_buttons_map, row=2, reply_mode=False)
+    await message.answer("Выберите часовой пояс для верного отображения времени:", reply_markup=reply)
 
 
 @router.callback_query(TimezoneCallback.filter())
