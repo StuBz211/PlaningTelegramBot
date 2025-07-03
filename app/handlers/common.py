@@ -10,7 +10,7 @@ from app.db import users_crud, tasks_crud, notes_crud
 from app import utils
 from app.keyboards import keyboards, buttons
 from app.handlers.timezone import show_timezones
-from app.config import format_date, BotAnswers
+from app import templates
 
 router = Router()
 
@@ -25,7 +25,7 @@ async def start(message: types.Message, state: FSMContext, session: AsyncSession
         last_name=message.from_user.last_name
     )
     rpl_markup = keyboards.render_inline_keyboard(buttons.start_menu, 2, reply_mode=True)
-    await message.answer(BotAnswers.START, reply_markup=rpl_markup)
+    await message.answer(templates.START, reply_markup=rpl_markup)
     if not user.timezone:
         await show_timezones(message)
     await state.set_state(None)
@@ -33,12 +33,12 @@ async def start(message: types.Message, state: FSMContext, session: AsyncSession
 
 @router.message(Command("help"))
 async def help_message(message: types.Message):
-    await message.answer(BotAnswers.HELP)
+    await message.answer(templates.HELP)
 
 
 @router.message(Command("examples"))
 async def examples_message(message: types.Message):
-    await message.answer(BotAnswers.EXAMPLES)
+    await message.answer(templates.EXAMPLES)
 
 
 @router.message(Command("clear"))
@@ -69,7 +69,7 @@ async def handler(message: types.Message, session: AsyncSession):
             description=description
         )
         due_date_for_message = utils.convert_dt_to_tz(task.due_date, user.timezone)
-        await message.answer(f"Задача {task.title}\nзапланирована на {format_date(due_date_for_message)}")
+        await message.answer(f"Задача {task.title}\nзапланирована на {utils.format_date(due_date_for_message)}")
     else:
         note = await notes_crud.create(
             session,
