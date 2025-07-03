@@ -1,7 +1,6 @@
 import os
 import logging
 
-
 TOKEN = os.environ.get('TOKEN')
 DB_URL = os.environ.get('DB_URL')
 
