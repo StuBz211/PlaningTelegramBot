@@ -22,7 +22,7 @@ def string_spliter_gen(txt: str):
     count = len(split_text_list)
     for i in range(count):
         yield ' '.join(split_text_list[i:])  # FIXME: При записи "12:15 Задача" парсинг времени не происходит
-
+    # FIXME: Нужно достать отдельно название без даты
 
 @debug
 def parse_user_datetime(txt: str, user_tz: str = "UTC"):
@@ -50,3 +50,7 @@ def convert_dt_to_tz(utc_dt: datetime, user_tz: str = "UTC") -> datetime:
     user_tz = ZoneInfo(user_tz)
     local_tz = utc_dt.astimezone(user_tz)
     return local_tz
+
+
+def format_date(date: datetime) -> str:
+    return date.strftime("%d.%m.%y %H:%M")
