@@ -7,8 +7,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.db import tasks_crud, users_crud
 from app.keyboards import render_inline_keyboard, BUTTON_TASK
 from app.keyboards.buttons import done_status_buttons
-from app.utils import convert_dt_to_tz
-from app.config import format_date
+from app.utils import convert_dt_to_tz, format_date
 
 router = Router()
 

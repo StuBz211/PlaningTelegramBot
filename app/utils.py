@@ -50,3 +50,7 @@ def convert_dt_to_tz(utc_dt: datetime, user_tz: str = "UTC") -> datetime:
     user_tz = ZoneInfo(user_tz)
     local_tz = utc_dt.astimezone(user_tz)
     return local_tz
+
+
+def format_date(date: datetime) -> str:
+    return date.strftime("%d.%m.%y %H:%M")
