@@ -28,7 +28,7 @@ def test_related_extraction(text, expected_delta):
     'text, date_dict', [
         ("Поход к врачу 15 сентября в 15:43", dict(next_year=True, month=9, day=15, hour=15, minute=43)),
         ("Проверить счетчики 05 мая в 12:48", dict(next_year=True, month=5, day=5, hour=12, minute=48)),
-        # ("12:15 собрание", dict(next_day=True, hour=12, minute=15)),
+        ("12:15 собрание", dict(next_day=True, hour=12, minute=15)),
         ("собрание 12:15 ", dict(next_day=True, hour=12, minute=15)),
     ]
 )
@@ -67,6 +67,16 @@ def test_fail_tz_extraction():
     with pytest.raises(SettingValidationError):
         parse_user_datetime("Поход к врачу 15 сентября в 15:43", True)
 
+
+@pytest.mark.parametrize('text', [
+    '5',
+    "2 5",
+    "3 3 3",
+    "Шесть",
+    "Восемьдесят три"
+])
+def test_fail_extraction(text):
+    assert parse_user_datetime(text, "UTC") is None
 
 def test_simple_datetime_convert():
     dt_now = datetime.now(UTC.utc)
