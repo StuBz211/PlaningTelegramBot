@@ -1,4 +1,7 @@
-START = """
+from app.utils import AnswerData
+
+START = AnswerData(
+    answer="""
 Привет! Я — твой помощник для управления заметками и задачами.
 
 Отправляй сообщения в таком формате:
@@ -12,9 +15,11 @@ START = """
 Если в сообщении есть время — это задача, без времени — заметка. Формат важен для правильной работы бота. Начнём?
 
 /help - для дополнительной информации и примеров сообщений
-"""
+""",
+    sticker="CAACAgIAAxkBAAEO5jJob1_3G2cc_WRcQJ-6DQmR4rTD_QACfCYAAoaYoUtf-9pPliWUgTYE")
 
-HELP = """
+HELP = AnswerData(
+    answer="""
 Команды бота:
 
 /timezone — для смены часового пояса
@@ -39,12 +44,21 @@ HELP = """
 Купить кофе и молоко
 
 Формат важен для корректной работы бота: если есть время — это задача, если нет — заметка. Описание всегда на следующей строке.
-"""
+""",
+    sticker="")
 
-EXAMPLES = """
+EXAMPLES = AnswerData(
+    answer="""
 Примеры сообщений:
-"""
+""")
 
-TIMEZONE = """
+TIMEZONE = AnswerData(
+    answer="""
 "Выберите часовой пояс для верного отображения времени:"
-"""
+""")
+
+TASK_INIT = AnswerData(sticker="CAACAgIAAxkBAAEO5AZobg7DQiKTBGWDIH5_fw9mAcAPQgAC-ycAArMToUtUdtUAAcSZoBU2BA")
+
+NOTE_INIT = AnswerData(sticker="CAACAgIAAxkBAAEO5Ahobg726GIbjB509FPyX7WzcnwpMwACiCQAAlvkmUu0WJLJGZKlETYE")
+
+TASK_REMIND = AnswerData(sticker="CAACAgIAAxkBAAEO5Apobg8UzU6li_9tyBn3axG_uQhyQAACfywAAtvCoEv5MdfgB-jI9DYE")
