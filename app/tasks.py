@@ -1,4 +1,5 @@
 from app.db.crud import tasks_crud
+from app.templates import TASK_REMIND
 
 
 class Reminder:
@@ -15,7 +16,9 @@ class Reminder:
             await tasks_crud.mark_tasks_as_done(session, tasks)
 
     async def _send_notification(self, task):
-        await  self._bot.send_message(task.user_id, f"Напоминание о: `{task.title}`")
+        await self._bot.send_message(task.user_id, f"Напоминание о: `{task.title}`")
+        await self._bot.send_sticker(task.user_id,
+                                     sticker=TASK_REMIND())
 
     async def remind(self):
         tasks = await self.collect_tasks()
