@@ -52,7 +52,7 @@ async def return_to_menu(message: types.Message, state: FSMContext):
     await state.set_state(None)
 
 
-@router.message(StateFilter(None))
+@router.message()  # TODO fix part with state # StateFilter(None))
 async def handler(message: types.Message, session: AsyncSession, bot: Bot):
     user = await users_crud.get(session, user_id=message.from_user.id)
     title, *descriptions = message.text.split('\n')
