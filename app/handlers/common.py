@@ -23,7 +23,7 @@ async def start(message: types.Message, state: FSMContext, session: AsyncSession
         last_name=message.from_user.last_name
     )
     rpl_markup = keyboards.render_inline_keyboard(buttons.start_menu, 2, reply_mode=True)
-    await message.answer(templates.START(), reply_markup=rpl_markup)
+    await message.answer(templates.START.message, reply_markup=rpl_markup)
     await bot.send_sticker(message.from_user.id, sticker=templates.START.sticker)
     if not user.timezone:
         await show_timezones(message)
@@ -32,12 +32,12 @@ async def start(message: types.Message, state: FSMContext, session: AsyncSession
 
 @router.message(Command("help"))
 async def help_message(message: types.Message):
-    await message.answer(templates.HELP())
+    await message.answer(templates.HELP.message)
 
 
 @router.message(Command("examples"))
 async def examples_message(message: types.Message):
-    await message.answer(templates.EXAMPLES())
+    await message.answer(templates.EXAMPLES.message)
 
 
 @router.message(Command("clear"))
@@ -48,7 +48,7 @@ async def clear_chat(message: types.Message, bot: Bot):
 @router.message(F.text == "Меню")
 async def return_to_menu(message: types.Message, state: FSMContext):
     reply = keyboards.render_inline_keyboard(buttons.start_menu, 2, reply_mode=True)
-    await message.answer("Выберите раздел:", reply_markup=reply)
+    await message.answer(templates.MENU.message, reply_markup=reply)
     await state.set_state(None)
 
 
@@ -68,9 +68,9 @@ async def handler(message: types.Message, session: AsyncSession, bot: Bot):
             description=description
         )
         due_date_for_message = utils.convert_dt_to_tz(task.due_date, user.timezone)
-        await message.answer(f"Задача {task.title}\nзапланирована на {utils.format_date(due_date_for_message)}")
+        await message.answer(templates.TASK_INIT.message.format(task.title, utils.format_date(due_date_for_message)))
         await bot.send_sticker(message.from_user.id,
-                               sticker=templates.TASK_INIT())
+                               sticker=templates.TASK_INIT.sticker)
     else:
         note = await notes_crud.create(
             session,
@@ -78,6 +78,6 @@ async def handler(message: types.Message, session: AsyncSession, bot: Bot):
             title=title,
             description=description
         )
-        await message.answer(f"Заметка {note.title} создана", show_alert=True)
+        await message.answer(templates.NOTE_INIT.message.format(note.title), show_alert=True)
         await bot.send_sticker(message.from_user.id,
-                               sticker=templates.NOTE_INIT())
+                               sticker=templates.NOTE_INIT.sticker)

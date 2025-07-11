@@ -1,7 +1,7 @@
 from app.utils import AnswerData
 
 START = AnswerData(
-    answer="""
+    message="""
 Привет! Я — твой помощник для управления заметками и задачами.
 
 Отправляй сообщения в таком формате:
@@ -16,10 +16,11 @@ START = AnswerData(
 
 /help - для дополнительной информации и примеров сообщений
 """,
-    sticker="CAACAgIAAxkBAAEO5jJob1_3G2cc_WRcQJ-6DQmR4rTD_QACfCYAAoaYoUtf-9pPliWUgTYE")
+    sticker="CAACAgIAAxkBAAEO5jJob1_3G2cc_WRcQJ-6DQmR4rTD_QACfCYAAoaYoUtf-9pPliWUgTYE"
+)
 
 HELP = AnswerData(
-    answer="""
+    message="""
 Команды бота:
 
 /timezone — для смены часового пояса
@@ -44,21 +45,36 @@ HELP = AnswerData(
 Купить кофе и молоко
 
 Формат важен для корректной работы бота: если есть время — это задача, если нет — заметка. Описание всегда на следующей строке.
-""",
-    sticker="")
+"""
+)
 
 EXAMPLES = AnswerData(
-    answer="""
+    message="""
 Примеры сообщений:
-""")
+"""
+)
 
 TIMEZONE = AnswerData(
-    answer="""
+    message="""
 "Выберите часовой пояс для верного отображения времени:"
-""")
+"""
+)
 
-TASK_INIT = AnswerData(sticker="CAACAgIAAxkBAAEO5AZobg7DQiKTBGWDIH5_fw9mAcAPQgAC-ycAArMToUtUdtUAAcSZoBU2BA")
+MENU = AnswerData(
+    message="Выберите раздел:"
+)
 
-NOTE_INIT = AnswerData(sticker="CAACAgIAAxkBAAEO5Ahobg726GIbjB509FPyX7WzcnwpMwACiCQAAlvkmUu0WJLJGZKlETYE")
+TASK_INIT = AnswerData(
+    message="Задача {}\nзапланирована на {}",
+    sticker="CAACAgIAAxkBAAEO5AZobg7DQiKTBGWDIH5_fw9mAcAPQgAC-ycAArMToUtUdtUAAcSZoBU2BA"
+)
 
-TASK_REMIND = AnswerData(sticker="CAACAgIAAxkBAAEO5Apobg8UzU6li_9tyBn3axG_uQhyQAACfywAAtvCoEv5MdfgB-jI9DYE")
+NOTE_INIT = AnswerData(
+    message="Заметка {} создана",
+    sticker="CAACAgIAAxkBAAEO5Ahobg726GIbjB509FPyX7WzcnwpMwACiCQAAlvkmUu0WJLJGZKlETYE"
+)
+
+TASK_REMIND = AnswerData(
+    message="Напоминание о: `{}`",
+    sticker="CAACAgIAAxkBAAEO5Apobg8UzU6li_9tyBn3axG_uQhyQAACfywAAtvCoEv5MdfgB-jI9DYE"
+)

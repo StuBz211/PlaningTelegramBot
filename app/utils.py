@@ -58,12 +58,9 @@ def format_date(date: datetime) -> str:
 
 class AnswerData:
 
-    def __init__(self, answer: str = None, sticker: str = None) -> None:
-        self.answer = answer
+    def __init__(self, message: str = None, sticker: str = None) -> None:
+        self.message = message
         self.sticker = sticker
 
-    def __call__(self) -> str:
-        return self.answer if self.answer else self.sticker  # FIXME: Тут вопросики, не знаю как сделать вызов внутри функции без скобок
-
     def __repr__(self) -> str:
-        return f"AnswerData(answer='{self.answer}', sticker='{self.sticker}'"
+        return f"AnswerData(answer='{self.message}', sticker='{self.sticker}'"
