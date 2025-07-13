@@ -16,7 +16,7 @@ class Reminder:
             await tasks_crud.mark_tasks_as_done(session, tasks)
 
     async def _send_notification(self, task):
-        await self._bot.send_message(task.user_id, templates.TASK_REMIND.message.format(task.title))
+        await self._bot.send_message(task.user_id, templates.TASK_REMIND.no_date(task.title).message)
         await self._bot.send_sticker(task.user_id,
                                      sticker=templates.TASK_REMIND.sticker)
 

@@ -67,8 +67,7 @@ async def handler(message: types.Message, session: AsyncSession, bot: Bot):
             due_date=due_date,
             description=description
         )
-        due_date_for_message = utils.convert_dt_to_tz(task.due_date, user.timezone)
-        await message.answer(templates.TASK_INIT.message.format(task.title, utils.format_date(due_date_for_message)))
+        await message.answer(templates.TASK_INIT.with_date(task, user).message)
         await bot.send_sticker(message.from_user.id,
                                sticker=templates.TASK_INIT.sticker)
     else:
@@ -78,6 +77,6 @@ async def handler(message: types.Message, session: AsyncSession, bot: Bot):
             title=title,
             description=description
         )
-        await message.answer(templates.NOTE_INIT.message.format(note.title), show_alert=True)
+        await message.answer(templates.NOTE_INIT.no_date(note.title).message)
         await bot.send_sticker(message.from_user.id,
                                sticker=templates.NOTE_INIT.sticker)
