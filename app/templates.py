@@ -105,8 +105,3 @@ TASK_REMIND = AnswerTemplate(
     message="Напоминание о: `{}`",
     sticker="CAACAgIAAxkBAAEO5Apobg8UzU6li_9tyBn3axG_uQhyQAACfywAAtvCoEv5MdfgB-jI9DYE"
 )
-
-
-if __name__ == "__main__":
-    print(TASK_INIT.message)
-    print(TASK_INIT.for_task("test", "12:15").message)
