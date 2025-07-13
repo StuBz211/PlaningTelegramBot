@@ -1,5 +1,6 @@
 from app import utils
 
+
 class AnswerTemplate:
 
     def __init__(self, message: str = None, sticker: str = None) -> None:
@@ -14,14 +15,21 @@ class AnswerTemplate:
     def message(self):
         return self._message
 
-    def with_date(self, task, user):
-        due_date_for_message = utils.convert_dt_to_tz(task.due_date, user.timezone)
-        self._message = self._message.format(task.title, utils.format_date(due_date_for_message))
-        return self
+    def with_date(self, data, user):
+        due_date_for_message = utils.convert_dt_to_tz(data.due_date, user.timezone)
+        answer_template = AnswerTemplate(
+            message=self._message.format(data.title, utils.format_date(due_date_for_message)),
+            sticker=self._sticker
+        )
 
-    def no_date(self, *note):
-        self._message = self._message.format(*note)
-        return self
+        return answer_template
+
+    def no_date(self, data):
+        answer_template = AnswerTemplate(
+            message=self._message.format(data),
+            sticker=self._sticker
+        )
+        return answer_template
 
     def __repr__(self) -> str:
         return f"AnswerData(answer='{self.message}', sticker='{self.sticker}'"
