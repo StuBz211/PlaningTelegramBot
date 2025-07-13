@@ -1,6 +1,33 @@
-from app.utils import AnswerData
+from app import utils
 
-START = AnswerData(
+class AnswerTemplate:
+
+    def __init__(self, message: str = None, sticker: str = None) -> None:
+        self._message = message
+        self._sticker = sticker
+
+    @property
+    def sticker(self):
+        return self._sticker
+
+    @property
+    def message(self):
+        return self._message
+
+    def with_date(self, task, user):
+        due_date_for_message = utils.convert_dt_to_tz(task.due_date, user.timezone)
+        self._message = self._message.format(task.title, utils.format_date(due_date_for_message))
+        return self
+
+    def no_date(self, *note):
+        self._message = self._message.format(*note)
+        return self
+
+    def __repr__(self) -> str:
+        return f"AnswerData(answer='{self.message}', sticker='{self.sticker}'"
+
+
+START = AnswerTemplate(
     message="""
 Привет! Я — твой помощник для управления заметками и задачами.
 
@@ -19,7 +46,7 @@ START = AnswerData(
     sticker="CAACAgIAAxkBAAEO5jJob1_3G2cc_WRcQJ-6DQmR4rTD_QACfCYAAoaYoUtf-9pPliWUgTYE"
 )
 
-HELP = AnswerData(
+HELP = AnswerTemplate(
     message="""
 Команды бота:
 
@@ -48,33 +75,38 @@ HELP = AnswerData(
 """
 )
 
-EXAMPLES = AnswerData(
+EXAMPLES = AnswerTemplate(
     message="""
 Примеры сообщений:
 """
 )
 
-TIMEZONE = AnswerData(
+TIMEZONE = AnswerTemplate(
     message="""
 "Выберите часовой пояс для верного отображения времени:"
 """
 )
 
-MENU = AnswerData(
+MENU = AnswerTemplate(
     message="Выберите раздел:"
 )
 
-TASK_INIT = AnswerData(
+TASK_INIT = AnswerTemplate(
     message="Задача {}\nзапланирована на {}",
     sticker="CAACAgIAAxkBAAEO5AZobg7DQiKTBGWDIH5_fw9mAcAPQgAC-ycAArMToUtUdtUAAcSZoBU2BA"
 )
 
-NOTE_INIT = AnswerData(
+NOTE_INIT = AnswerTemplate(
     message="Заметка {} создана",
     sticker="CAACAgIAAxkBAAEO5Ahobg726GIbjB509FPyX7WzcnwpMwACiCQAAlvkmUu0WJLJGZKlETYE"
 )
 
-TASK_REMIND = AnswerData(
+TASK_REMIND = AnswerTemplate(
     message="Напоминание о: `{}`",
     sticker="CAACAgIAAxkBAAEO5Apobg8UzU6li_9tyBn3axG_uQhyQAACfywAAtvCoEv5MdfgB-jI9DYE"
 )
+
+
+if __name__ == "__main__":
+    print(TASK_INIT.message)
+    print(TASK_INIT.for_task("test", "12:15").message)

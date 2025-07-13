@@ -72,13 +72,3 @@ def convert_dt_to_tz(utc_dt: datetime, user_tz: str = "UTC") -> datetime:
 
 def format_date(date: datetime) -> str:
     return date.strftime("%d.%m.%y %H:%M")
-
-
-class AnswerData:
-
-    def __init__(self, message: str = None, sticker: str = None) -> None:
-        self.message = message
-        self.sticker = sticker
-
-    def __repr__(self) -> str:
-        return f"AnswerData(answer='{self.message}', sticker='{self.sticker}'"
