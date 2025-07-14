@@ -21,21 +21,23 @@ def string_spliter_gen(txt: str):
     split_text_list = txt.split()
     count = len(split_text_list)
     for i in range(count):
-        left_line =  ' '.join(split_text_list[i:])
+        left_line = ' '.join(split_text_list[i:])
         if left_line:
             yield left_line
-        right_line =  ' '.join(split_text_list[:i])
+        right_line = ' '.join(split_text_list[:i])
         if right_line:
             yield right_line
 
+
 def validate_date_line(text: str):
-    # в строке только числд
+    # в строке только число
     if all(t.isdigit() for t in text.split()):
         return None
     # в строке только буквы
     if text.isalpha() and 'завтра' not in text:
         return None
     return text
+
 
 @debug
 def parse_user_datetime(txt: str, user_tz: str = "UTC"):
