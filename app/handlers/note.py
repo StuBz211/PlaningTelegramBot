@@ -45,7 +45,7 @@ async def detail_notes(callback: types.CallbackQuery, callback_data: NoteCallbac
         'Удалить': NoteCallback(action=Action.REMOVE, note_id=note.pk)
     }
     reply = render_inline_keyboard(edit_note_key, row=2, reply_mode=False)
-    await callback.message.answer(f"""Заметка {note.title}:\n{note.description}""", reply_markup=reply)
+    await callback.message.answer(f"Заметка {note.title}:\n{note.description}", reply_markup=reply)
 
 
 @router.callback_query(NoteCallback.filter(F.action == Action.EDIT), StateFilter(MenuState.NOTE_SELECTED))
