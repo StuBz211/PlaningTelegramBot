@@ -105,10 +105,12 @@ EXAMPLES = AnswerTemplate(
 """
 )
 
-TIMEZONE = AnswerTemplate(
-    message="""
-"Выберите часовой пояс для верного отображения времени:"
-"""
+TIMEZONE_CHOICE = AnswerTemplate(
+    message="Выберите часовой пояс для верного отображения времени:"
+)
+
+TIMEZONE_APPLICATION = AnswerTemplate(
+    message="Выбранный часовой пояс:\n{}"
 )
 
 MENU = AnswerTemplate(
