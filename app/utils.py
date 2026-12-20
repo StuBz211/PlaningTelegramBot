@@ -4,15 +4,13 @@ import dateparser
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
-from app.tools import debug
 
 
 async def message_cleaner(bot: Bot, chat_id: int, message_id: int, count=100, hard=False) -> None:
     for i in range(count):
         try:
             await Bot.delete_message(bot, chat_id, message_id - (i + 1))
-        except aiogram.exceptions.TelegramBadRequest as ex:
-            print(ex)
+        except aiogram.exceptions.TelegramBadRequest:
             if not hard:
                 break
 
@@ -39,7 +37,6 @@ def validate_date_line(text: str):
     return text
 
 
-@debug
 def parse_user_datetime(txt: str, user_tz: str = "UTC"):
     if not user_tz:
         user_tz = "UTC"
@@ -60,7 +57,6 @@ def parse_user_datetime(txt: str, user_tz: str = "UTC"):
     return None
 
 
-@debug
 def convert_dt_to_tz(utc_dt: datetime, user_tz: str = "UTC") -> datetime:
     if not user_tz:
         user_tz = "UTC"

@@ -1,7 +1,7 @@
 [project]
 name = "planingtelegrambot"
 version = "0.1.0"
-description = "Add your description here"
+description = "Telegram notes and reminders with Russian date parsing and PostgreSQL"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [

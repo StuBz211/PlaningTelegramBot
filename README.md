@@ -1,93 +1,60 @@
-# PlaningTelegramBot
+# Planning Telegram Bot
 
-## local DEV
+A personal Telegram planner for Russian speakers. Send a message with a time to create a reminder. Send plain text to save a note. The first line is the title, subsequent lines are the description.
 
-### Enviroment
-install `uv` for virtual enviroments: https://docs.astral.sh/uv/getting-started/installation/#installation-methods
+| Message | Result |
+| --- | --- |
+| `Купить хлеб` | Saved as a note |
+| `Позвонить через 10 минут` | Reminder in ten minutes |
+| `12:15 собрание` | Next occurrence of 12:15 in the selected time zone |
 
-MacOS or Linux
+## Run the integration demo
+
+With Docker Compose v2, OpenSSL and uv installed, run the following command from the repository root.
+
 ```sh
-curl -LsSf https://astral.sh/uv/install.sh | sh
+./scripts/check.sh
 ```
 
-create virtual enviroment.
+The script creates a temporary PostgreSQL 16 container, runs Alembic migrations and executes pytest. It uses synthetic Telegram updates and a simulated outbound transport. No bot token is needed. The test removes its database and environment on exit.
+
+[Follow the test](app/tests/test_flow.py) through registration, note creation, task persistence and delivery. It moves the deadline into the past and runs the scheduler callback twice to check that the completed reminder is skipped.
+
+## How messages move
+
+```mermaid
+flowchart LR
+    Telegram -->|Long polling| Dispatcher
+    Dispatcher -->|Session per update| Handlers
+    Handlers -->|Parse date| Parser[dateparser]
+    Handlers -->|Notes and tasks| DB[(PostgreSQL)]
+    Scheduler[APScheduler] -->|Fetch due tasks| DB
+    Scheduler -->|Send reminder| Telegram
+    Scheduler -->|Mark delivered| DB
+```
+
+* [Handlers](app/handlers/common.py) receive aiogram updates and interpret the first line of each message.
+* [Date parsing](app/utils.py) resolves relative expressions and converts the result to UTC.
+* [Delivery](app/tasks.py) records a successful text before sending the optional sticker. Failed texts stay pending for a later poll.
+
+## Run a live bot
+
+Use a fresh Compose project and a test bot from [BotFather](https://t.me/BotFather). Keep the token local. Create a new .env only if one does not already exist.
+
 ```sh
-uv venv 
+umask 077
+test -e .env || printf 'POSTGRES_PASSWORD=%s\nTOKEN=\n' "$(openssl rand -hex 24)" > .env
 ```
-add libs to virtual env
+
+Fill TOKEN in .env. The sample stack creates its own database with the planner user and database name. Use an isolated project name to keep older deployments and their volumes separate.
+
 ```sh
-uv add aiogram==3.20.0
+docker compose -p planner-demo --profile live up --build -d
+docker compose -p planner-demo logs -f app
 ```
 
-install to DEV group
-```sh
-uv add --group=dev ruff==0.11.6
-```
+Open a private chat, send `/start`, choose a time zone and try `/examples`. Use `/timezone` to change the zone. Stop with `docker compose -p planner-demo --profile live down`. The named database volume survives shutdown.
 
-run in uv
-```sh
-uv run ruff check
-```
+## Delivery limits
 
-### Docker 
-For docker using you must install [docker](https://docs.docker.com/engine/install/) & [docker compose](https://docs.docker.com/compose/install/)
-
-build image
-```shell
-docker compose build 
-```
-> Note
-for use environment in docker compose add file `.env`
-```shell
-touch .env
-```
-in file you can add variables
-```shell
-TOKEN=<token>
-```
-
-
-start app 
-```shell
-docker compose up 
-```
-
-start app in detach
-```shell
-docker compose up -d 
-```
-
-
-### Alembic 
-> add db_url variable 
-
-```shell
-export DB_URL=postgresql+psycopg://postgres:postgres@localhost:5432/postgres
-```
-
-make migration
-```shell
-uv run alembic revision -m init_user --autogenerate
-```
-apply migration
-
-```shell
-uv run alembic upgrade 0001
-```
-unapply migraiont
-
-```shell
-uv run alembic downgrade 0001
-```
-
-#### Alembic in docker compose 
-```shell
-docker compose exec app uv run alembic upgrade 0001 
-
-```
-
-### Test
-Start all test
-```shell
-uv run pytes
-```
+Run one polling instance. Conversation state is in memory. PostgreSQL keeps notes and tasks across restarts. A crash between Telegram accepting a message and the database commit can cause a duplicate. Pending messages are retried on the next poll without a retry limit. The default polling interval for reminders is five seconds.

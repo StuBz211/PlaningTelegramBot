@@ -19,9 +19,9 @@ from app.tests.utils import date_constructor
     ]
 )
 def test_related_extraction(text, expected_delta):
-    # .replace(microsecond=0) to ignore microseconds.
-    assert parse_user_datetime(text, "UTC").replace(microsecond=0) == (datetime.now(UTC) + expected_delta).replace(
-        microsecond=0)
+    start = datetime.now(UTC)
+    parsed = parse_user_datetime(text, "UTC")
+    assert start + expected_delta <= parsed <= datetime.now(UTC) + expected_delta
 
 
 @pytest.mark.parametrize(

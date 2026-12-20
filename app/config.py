@@ -24,13 +24,4 @@ def setup_logging():
     logger_apscheduler.addHandler(common_handler)
     # logger_apscheduler.propagate = False
 
-    # debugger
-    logger_debug = logging.getLogger("DEBUGGER")
-    logger_debug.setLevel(logging.DEBUG)
-    debug_handler = logging.StreamHandler()
-    debug_formatter = logging.Formatter(f"{'*' * 20}[%(name)s]{'*' * 20}\n\n%(message)s\n\n{'*' * 50}")
-    debug_handler.setFormatter(debug_formatter)
-    logger_debug.addHandler(debug_handler)
-
-    # mute
     logging.getLogger("apscheduler.executors.default").disabled = True

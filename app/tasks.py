@@ -1,5 +1,11 @@
-from app.db.crud import tasks_crud
+import logging
+
+from aiogram.exceptions import TelegramAPIError
+
 from app import templates
+from app.db.crud import tasks_crud
+
+log = logging.getLogger(__name__)
 
 
 class Reminder:
@@ -11,18 +17,20 @@ class Reminder:
         async with self._session_pool() as session:
             return await tasks_crud.select_reminding_tasks(session)
 
-    async def _mark_tasks_as_done(self, tasks):
-        async with self._session_pool() as session:
-            await tasks_crud.mark_tasks_as_done(session, tasks)
-
-    async def _send_notification(self, task):
-        await self._bot.send_message(task.user_id, templates.TASK_REMIND.no_date(task.title).message)
-        await self._bot.send_sticker(task.user_id,
-                                     sticker=templates.TASK_REMIND.sticker)
-
     async def remind(self):
-        tasks = await self.collect_tasks()
-        # TODO how to execute it atomic?
-        for task in tasks:
-            await self._send_notification(task)
-        await self._mark_tasks_as_done(tasks)
+        for task in await self.collect_tasks():
+            try:
+                await self._bot.send_message(
+                    task.user_id, templates.TASK_REMIND.no_date(task.title).message
+                )
+            except TelegramAPIError:
+                log.warning("Reminder delivery failed for task %s", task.pk)
+                continue
+
+            # A decorative sticker failure must not trigger another text message.
+            async with self._session_pool() as session:
+                await tasks_crud.mark_tasks_as_done(session, [task])
+            try:
+                await self._bot.send_sticker(task.user_id, sticker=templates.TASK_REMIND.sticker)
+            except TelegramAPIError:
+                log.warning("Sticker delivery failed for task %s", task.pk)

@@ -175,3 +175,10 @@ cython_debug/
 
 # MacOS
 .DS_Store
+.env.*
+!.env.example
+*.pem
+*.key
+*.db
+check.*/
+docker-compose_prod.yaml

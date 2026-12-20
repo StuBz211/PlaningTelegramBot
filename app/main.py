@@ -26,9 +26,7 @@ def start_scheduler(bot):
     scheduler.start()
 
 
-async def main():
-    setup_logging()
-    bot = Bot(token=TOKEN)
+def create_dispatcher(session_pool):
     storage = MemoryStorage()
 
     dp = Dispatcher(storage=storage)
@@ -40,9 +38,16 @@ async def main():
     )
 
     dp.update.middleware(
-        DatabaseSessionMiddleware(session_pool=get_db_session())
+        DatabaseSessionMiddleware(session_pool=session_pool)
     )
 
+    return dp
+
+
+async def main():
+    setup_logging()
+    bot = Bot(token=TOKEN)
+    dp = create_dispatcher(get_db_session())
     start_scheduler(bot)
     await dp.start_polling(bot)
 

@@ -18,7 +18,7 @@ async def start(message: types.Message, state: FSMContext, session: AsyncSession
     user, created = await users_crud.get_or_create(
         session,
         user_id=message.from_user.id,
-        username=message.from_user.username,
+        username=message.from_user.username or f'guest:{message.from_user.id}',
         first_name=message.from_user.first_name,
         last_name=message.from_user.last_name
     )
@@ -52,9 +52,12 @@ async def return_to_menu(message: types.Message, state: FSMContext):
     await state.set_state(None)
 
 
-@router.message()  # TODO fix part with state # StateFilter(None))
+@router.message(F.text)
 async def handler(message: types.Message, session: AsyncSession, bot: Bot):
     user = await users_crud.get(session, user_id=message.from_user.id)
+    if user is None:
+        await message.answer("Сначала отправьте /start")
+        return
     title, *descriptions = message.text.split('\n')
     due_date = utils.parse_user_datetime(title, user.timezone)
     description = '\n'.join(descriptions) or title

@@ -1,52 +1,37 @@
-x-env: &env
-  POSTGRES_USER: ${POSTGRES_USER:-postgres}
-  POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
-  POSTGRES_DB: ${POSTGRES_DB:-postgres}
-  POSTGRES_HOST: ${POSTGRES_HOST:-localhost}
-  POSTGRES_PORT: ${POSTGRES_PORT:-'5432'}
-
+x-app: &app
+  build:
+    context: .
+    dockerfile: docker/Dockerfile
+  environment: &env
+    DB_URL: postgresql+psycopg://planner:${POSTGRES_PASSWORD:?Set a random hex password in .env}@postgres:5432/planner
+  depends_on:
+    postgres:
+      condition: service_healthy
 services:
   postgres:
     image: postgres:16-alpine
-    restart: always
     environment:
-      <<: *env
-    env_file:
-      - required: false
-        path: .env
-    ports:
-      - "5432:5432"
+      POSTGRES_USER: planner
+      POSTGRES_DB: planner
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "planner"]
+      interval: 3s
+      retries: 20
     volumes:
       - postgres-data:/var/lib/postgresql/data
-    networks:
-      - bot_network
-  adminer:
-    image: adminer
-    restart: always
-    ports:
-      - 8080:8080
-    networks:
-      - bot_network
-
+  migrate:
+    <<: *app
+    command: ["alembic", "upgrade", "head"]
   app:
-    build:
-      context: .
-      dockerfile: docker/Dockerfile
+    <<: *app
+    profiles: [live]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
     environment:
       <<: *env
-    env_file:
-      - required: false
-        path: .env
-    volumes:
-      - "./app:/code/app"
-    depends_on:
-      - postgres
-    networks:
-      - bot_network
-
+      TOKEN: ${TOKEN:-}
+      REMINDER_INTERVAL: ${REMINDER_INTERVAL:-5}
 volumes:
   postgres-data:
-
-networks:
-  bot_network:
-    name: bot_network

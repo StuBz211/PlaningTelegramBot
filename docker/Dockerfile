@@ -1,18 +1,11 @@
-FROM python:3.12.4-slim-bullseye
-
+FROM python:3.12-slim
+COPY --from=ghcr.io/astral-sh/uv:0.8.22 /uv /bin/uv
 WORKDIR /code
-
-RUN apt-get update && apt-get install -y curl && rm -rf /var/lib/apt/lists/*
-
-COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
-
-COPY pyproject.toml uv.lock* /code/
-COPY /app /code/app
-
-# to apply migration in docker
-COPY /alembic /code/alembic
-COPY alembic.ini /code/alembic.ini
-
-RUN uv sync
-
-ENTRYPOINT ["uv", "run", "python", "-m", "app.main"]
+COPY pyproject.toml uv.lock ./
+RUN uv sync --frozen --no-dev
+COPY app/ app/
+COPY alembic/ alembic/
+COPY alembic.ini .
+ENV PATH="/code/.venv/bin:$PATH" PYTHONDONTWRITEBYTECODE=1
+USER 10001
+CMD ["python", "-m", "app.main"]
